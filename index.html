@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>历史经济学知识库 v2 — History-Econ Explorer</title>
+  <meta name="description" content="100条结构化历史经济学事件数据库，支持多维度筛选与搜索" />
+
+  <!-- Font Awesome (免费图标) -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- 主样式 -->
+  <style>
+/* ═══════════════════════════════════════
+   history-econ-explorer — 主样式表
+   风格：简洁、浅色、卡片式布局
+   ═══════════════════════════════════════ */
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f6f0e5;
+  --surface: #ffffff;
+  --text: #2c2c2c;
+  --text-secondary: #666666;
+  --primary: #8b5e3c;
+  --primary-light: #a67c52;
+  --accent: #c0392b;
+  --border: #e0d5c5;
+  --tag-bg: #f0e6d6;
+  --shadow: 0 2px 8px rgba(0,0,0,0.06);
+  --radius: 12px;
+  --max-width: 1080px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.5px;
+}
+
+header h1 small {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-left: 10px;
+}
+
+header p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* ── Toolbar ── */
+.toolbar {
+  max-width: var(--max-width);
+  margin: 20px auto 0;
+  padding: 0 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-wrapper {
+  flex: 1;
+  min-width: 200px;
+  position: relative;
+}
+
+.search-wrapper .icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.search-wrapper input {
+  width: 100%;
+  padding: 10px 14px 10px 40px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-wrapper input:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.1);
+}
+
+.filter-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.filter-group label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.filter-group select {
+  padding: 10px 32px 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.filter-group select:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.1);
+}
+
+.result-count {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+/* ── Card Grid ── */
+.card-grid {
+  max-width: var(--max-width);
+  margin: 20px auto 40px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: box-shadow 0.2s, transform 0.2s;
+  cursor: pointer;
+  position: relative;
+}
+.card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  transform: translateY(-1px);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.card-year {
+  font-size: 14px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.card-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: var(--tag-bg);
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.tag-region {
+  background: #e3eaf5;
+  color: #3b5998;
+}
+
+.tag-category {
+  background: #f5e6d3;
+  color: #8b5e3c;
+}
+
+.tag-century {
+  background: #e8f0f8;
+  color: #3b5998;
+}
+
+.tag-country {
+  background: #eef0e6;
+  color: #5a7232;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+
+.card-econ {
+  background: #faf6ef;
+  border-left: 3px solid var(--primary-light);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.card-econ-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.card-econ-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.card-think {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.card-think::before {
+  content: "💡 ";
+  font-size: 13px;
+}
+
+.card-keywords {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.keyword-tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #e8f0f8;
+  color: #3b5998;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ── Card Footer / Detail Button ── */
+.card-footer {
+  text-align: right;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.detail-btn {
+  background: none;
+  border: 1px solid var(--primary-light);
+  color: var(--primary);
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  font-family: inherit;
+}
+
+.detail-btn:hover {
+  background: var(--primary-light);
+  color: #fff;
+}
+
+/* ── Keyword Highlight <mark> ── */
+mark {
+  background: #ffdd99;
+  color: #2c2c2c;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+/* ── Empty State ── */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+}
+
+.empty-state p {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.empty-state .hint {
+  font-size: 13px;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* ── Footer ── */
+footer {
+  text-align: center;
+  padding: 24px 20px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+footer a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ── Modal ── */
+#eventModal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  overflow-y: auto;
+  padding: 20px;
+}
+
+#eventModal.open {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.modal-dialog {
+  background: var(--surface);
+  border-radius: var(--radius);
+  max-width: 720px;
+  width: 100%;
+  margin: 40px auto;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+  position: relative;
+  animation: modalFadeIn 0.2s ease;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.modal-close:hover {
+  background: var(--tag-bg);
+  color: var(--text);
+}
+
+#modalBody {
+  padding: 28px 32px;
+}
+
+.modal-header-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.modal-header-detail h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.modal-year {
+  font-size: 14px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  padding-top: 4px;
+}
+
+.modal-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.modal-section {
+  margin-bottom: 20px;
+}
+
+.modal-section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modal-section h3 i {
+  font-size: 14px;
+  color: var(--primary-light);
+}
+
+.modal-section p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.modal-econ {
+  background: #faf6ef;
+  border-left: 3px solid var(--primary-light);
+  padding: 12px 16px;
+  border-radius: 6px;
+}
+
+.modal-think {
+  background: #f5f0f8;
+  border-left: 3px solid #8b5ea6;
+  padding: 12px 16px;
+  border-radius: 6px;
+}
+
+.modal-think h3 { color: #8b5ea6; }
+.modal-think h3 i { color: #a67cc4; }
+
+.modal-math {
+  background: #f0f5f8;
+  border-left: 3px solid #3b82a6;
+  padding: 12px 16px;
+  border-radius: 6px;
+}
+
+.modal-math h3 { color: #3b82a6; }
+.modal-math h3 i { color: #5a9ec4; }
+
+.modal-source {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  margin-bottom: 0;
+}
+
+.source-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.confidence-badge {
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.confidence-high {
+  background: #e3f5e3;
+  color: #2a7a2a;
+}
+
+.confidence-medium {
+  background: #f5f0e3;
+  color: #8a703a;
+}
+
+.confidence-low {
+  background: #f5e3e3;
+  color: #8a3a3a;
+}
+
+.manual-check-badge {
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: #fce4e4;
+  color: #c0392b;
+  font-weight: 500;
+}
+
+/* ── Year Range Inputs ── */
+.year-range-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.year-range-group label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.year-range-group input {
+  width: 80px;
+  padding: 10px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.year-range-group input:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.1);
+}
+
+.year-range-group input::placeholder {
+  color: #bbb;
+  font-size: 12px;
+}
+
+.year-separator {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ── Selected Country tag color ── */
+
+/* ── Responsive ── */
+@media (min-width: 640px) {
+  .card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1>
+        <i class="fa-solid fa-landmark" style="margin-right:8px;color:#a67c52;"></i>
+        历史经济学知识库
+        <small>History-Econ Explorer v2</small>
+      </h1>
+      <p>100 条历史经济学结构化事件 · 多维度筛选 · 详情弹窗 · 单文件版</p>
+    </div>
+  </header>
+
+  <!-- ── 工具栏：搜索 + 筛选 ── -->
+  <div class="toolbar">
+
+    <!-- 搜索框 -->
+    <div class="search-wrapper">
+      <i class="fa-solid fa-search icon"></i>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="搜索事件名称、描述、机制、关键词…"
+        autocomplete="off"
+      />
+    </div>
+
+    <!-- 分类 -->
+    <div class="filter-group">
+      <label for="categorySelect"><i class="fa-solid fa-filter"></i> 分类</label>
+      <select id="categorySelect">
+        <option value="">全部</option>
+      </select>
+    </div>
+
+    <!-- 地区 -->
+    <div class="filter-group">
+      <label for="regionSelect"><i class="fa-solid fa-globe"></i> 地区</label>
+      <select id="regionSelect">
+        <option value="">全部</option>
+      </select>
+    </div>
+
+    <!-- 世纪 -->
+    <div class="filter-group">
+      <label for="centurySelect"><i class="fa-regular fa-clock"></i> 世纪</label>
+      <select id="centurySelect">
+        <option value="">全部</option>
+      </select>
+    </div>
+
+    <!-- 年份范围 -->
+    <div class="filter-group year-range-group">
+      <label><i class="fa-solid fa-calendar"></i> 年份</label>
+      <input type="number" id="yearFrom" placeholder="从" min="-3000" max="2000" />
+      <span class="year-separator">—</span>
+      <input type="number" id="yearTo" placeholder="至" min="-3000" max="2000" />
+    </div>
+
+    <!-- 结果计数 -->
+    <div class="result-count" id="resultCount">加载中…</div>
+  </div>
+
+  <!-- ── 卡片网格 ── -->
+  <main class="card-grid" id="cardGrid">
+    <div class="empty-state">
+      <p>正在加载数据…</p>
+    </div>
+  </main>
+
+  <!-- ── 底部 ── -->
+  <footer>
+    数据来源：<a href="https://github.com/" target="_blank" rel="noopener">history-econ-explorer</a>
+    ·
+    基于 <a href="https://claude.ai" target="_blank" rel="noopener">Claude Code</a> 构建
+    ·
+    纯前端 · v2 · 单文件版 · 100 条事件
+  </footer>
+
+  <!-- ── 详情弹窗 ── -->
+  <div id="eventModal">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalClose" aria-label="关闭">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+// ═══════ 100 条事件数据（内嵌）═══════
+const EVENTS_DATA = [{"id": 1, "start_year": 221, "end_year": null, "century": "前3世纪", "region": "中国", "country": "秦朝", "event_name": "秦始皇统一度量衡与货币", "description": "秦始皇统一六国后，推行书同文、车同轨，统一度量衡和货币（半两钱），建立中央集权制度。", "category": "institution", "category_cn": "制度", "economic_mechanism": "降低跨区域交易成本，统一市场标准，促进国内贸易流通；标准化减少信息不对称。", "thinking_angle": "制度统一作为经济增长的基础设施：秦的统一标准可视为古代版的“降低制度性交易成本”，为后续大一统经济格局奠定基础。", "math_account_angle": "用交易成本函数分析：统一度量衡将区域间贸易的摩擦成本从高变量降为低常量，可用科斯定理框架解释制度对市场效率的提升。", "english_keywords": ["standardization", "unification", "transaction cost", "currency reform"], "keywords": ["标准化", "统一市场", "交易成本", "货币统一"], "source_page": "年表 34-35", "confidence": "high", "needs_manual_check": false}, {"id": 2, "start_year": 581, "end_year": 618, "century": "6-7世纪", "region": "中国", "country": "隋朝", "event_name": "隋朝开凿大运河", "description": "隋炀帝征发百万民夫开凿大运河，连接黄河、淮河、长江水系，全长约2700公里。", "category": "technology", "category_cn": "技术", "economic_mechanism": "大幅降低南北运输成本，促进商品流通和区域分工；水利工程作为公共品投资带动沿线经济。", "thinking_angle": "基础设施投资的长短期矛盾：短期劳役引发社会动荡（隋亡），但大运河成为此后千年中国经济的大动脉，典型的“短期成本、长期收益”。", "math_account_angle": "用基础设施投资的跨期折现模型：大运河的长期社会回报率远高于短期征敛成本，社会最优投资规模超过统治者私人最优规模。", "english_keywords": ["Grand Canal", "infrastructure", "transportation", "public works"], "keywords": ["基础设施", "大运河", "交通运输", "公共工程"], "source_page": "年表 42-43", "confidence": "high", "needs_manual_check": false}, {"id": 3, "start_year": 780, "end_year": 780, "century": "8世纪", "region": "中国", "country": "唐朝", "event_name": "唐朝两税法改革", "description": "宰相杨炎推行两税法，废除租庸调制，改按资产多寡分夏秋两次征税，以货币折算为主。", "category": "institution", "category_cn": "制度", "economic_mechanism": "从按人头税转向按资产税，提高税制公平性和效率；货币化征税扩大财政弹性但增加农民市场风险。", "thinking_angle": "税制改革中的激励问题：两税法从“税人”转向“税资产”，改变了民众的生产激励，也暴露了资产核定中的信息不对称。", "math_account_angle": "用最优税收理论分析：两税法从 lump-sum 人头税转向基于 observable 资产的税收，虽然效率损失但提高了公平性，是 Ramsey Taxation 的朴素实践。", "english_keywords": ["tax reform", "asset-based taxation", "fiscal system", "Tang Dynasty"], "keywords": ["税制改革", "两税法", "财政制度", "唐朝"], "source_page": "年表 48-49", "confidence": "high", "needs_manual_check": false}, {"id": 4, "start_year": 1024, "end_year": 1024, "century": "11世纪", "region": "中国", "country": "北宋", "event_name": "北宋交子诞生", "description": "成都商人发行世界上最早的纸币——交子，后由官府接管设立益州交子务，成为官方纸币。", "category": "finance", "category_cn": "金融", "economic_mechanism": "纸币降低交易成本、解决金属货币不足；官府垄断发行后产生铸币税收入，但也面临通胀失控风险。", "thinking_angle": "货币形态演进的里程碑：从商品货币到信用货币的跨越，交子的诞生揭示了货币的本质是信用共识而非内在价值。", "math_account_angle": "用货币数量方程 MV=PT 分析：交子发行量（M）与物价（P）的关系在南宋已经显现——过量发行导致通胀，是最早的货币数量论实验。", "english_keywords": ["Jiaozi", "paper money", "fiat currency", "inflation"], "keywords": ["交子", "纸币", "信用货币", "通货膨胀"], "source_page": "年表 55", "confidence": "high", "needs_manual_check": false}, {"id": 5, "start_year": 1381, "end_year": 1381, "century": "14世纪", "region": "中国", "country": "明朝", "event_name": "明朝黄册与鱼鳞册制度", "description": "朱元璋推行黄册（户籍登记）和鱼鳞册（土地登记），建立全国人口与土地调查统计体系。", "category": "institution", "category_cn": "制度", "economic_mechanism": "完善的产权登记和人口统计降低征税成本，为财政汲取提供信息基础；但也强化了人身依附。", "thinking_angle": "信息与财政能力：黄册制度是国家建设（state-building）的典型——征税能力取决于国家掌握微观经济信息的能力。", "math_account_angle": "用信息经济学分析：黄册制度是古代版的信息不对称缓解机制，通过产权登记降低征税中的道德风险和逆向选择。", "english_keywords": ["land registry", "household registration", "fiscal capacity", "property rights"], "keywords": ["户籍制度", "土地登记", "财政能力", "产权"], "source_page": "年表 62-63", "confidence": "high", "needs_manual_check": false}, {"id": 6, "start_year": 1420, "end_year": 1420, "century": "15世纪", "region": "中国", "country": "明朝", "event_name": "郑和下西洋", "description": "郑和率庞大船队七下西洋，最远抵达东非，开展朝贡贸易，展示明朝国力。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "朝贡贸易体系以政治目的为主，经济上厚往薄来（高价收购、低价出售），不追求贸易顺差。", "thinking_angle": "朝贡贸易的经济非理性？从纯经济角度看郑和下西洋是亏本的，但从国际政治经济学视角看，这是一种用经济成本换取政治影响力的战略投资。", "math_account_angle": "用博弈论分析朝贡体系：朝贡国获得贸易收益和合法性背书，明朝获得宗主权和边疆稳定，是一个 repeated game 中的合作均衡。", "english_keywords": ["Zheng He", "tribute trade", "maritime exploration", "soft power"], "keywords": ["郑和", "朝贡贸易", "海洋探索", "软实力"], "source_page": "年表 65", "confidence": "high", "needs_manual_check": false}, {"id": 7, "start_year": 1567, "end_year": 1567, "century": "16世纪", "region": "中国", "country": "明朝", "event_name": "隆庆开海", "description": "明穆宗解除海禁，允许民间海外贸易，月港成为唯一合法出海口岸，史称隆庆开海。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "从闭关转向有限开放，民间海外贸易合法化，大量白银流入（占全球产量1/3以上），推动货币白银化。", "thinking_angle": "开放与管制的边界：隆庆开海表明适当的贸易开放能带来巨大的经济红利（白银流入），但明朝始终未建立完善的关税体系，错失财政转型机会。", "math_account_angle": "用国际贸易理论中的比较优势分析：中国以丝绸、瓷器、茶叶换取白银，是典型的比较优势贸易模式，白银流入成为当时中国的货币供给主渠道。", "english_keywords": ["maritime trade", "silver inflow", "trade liberalization", "Ming Dynasty"], "keywords": ["海外贸易", "白银流入", "贸易开放", "明朝"], "source_page": "年表 68", "confidence": "high", "needs_manual_check": false}, {"id": 8, "start_year": 1729, "end_year": 1729, "century": "18世纪", "region": "中国", "country": "清朝", "event_name": "清朝摊丁入亩改革", "description": "雍正帝推行摊丁入亩，将丁银并入田赋征收，彻底废除延续数千年的按人头征税制度。", "category": "institution", "category_cn": "制度", "economic_mechanism": "取消人头税降低无地、少地农民的负担，促进人口增长和自由流动；税基从人转向土地，减少逃税激励。", "thinking_angle": "税收与人口激励：摊丁入亩取消了“人头税”对生育的抑制效应，是18世纪中国人口爆发式增长的重要制度因素。", "math_account_angle": "用生育选择模型分析：人头税相当于对劳动力征税，取消后提高了生育的边际回报，可用 Becker 的子女数量-质量权衡模型解释。", "english_keywords": ["tax reform", "head tax abolition", "population growth", "Qing Dynasty"], "keywords": ["摊丁入亩", "税制改革", "人头税", "人口增长"], "source_page": "年表 75", "confidence": "high", "needs_manual_check": false}, {"id": 9, "start_year": 1842, "end_year": 1842, "century": "19世纪", "region": "中国", "country": "清朝", "event_name": "南京条约签订与五口通商", "description": "鸦片战争后清政府与英国签订《南京条约》，开放广州、厦门、福州、宁波、上海五处通商口岸。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "被迫开放导致中国卷入全球贸易体系，传统手工业受冲击，但沿海口岸城市（尤其是上海）迅速崛起为贸易中心。", "thinking_angle": "外部冲击下的经济转型：五口通商是典型的“创造性破坏”——短期破坏传统经济结构，长期催生近代化进程。", "math_account_angle": "用一般均衡贸易模型分析：五口通商后中国进出口价格变化引起国内要素重新配置，土地和劳动力从纺织业转向出口部门。", "english_keywords": ["Treaty of Nanjing", "forced opening", "treaty ports", "Opium War"], "keywords": ["南京条约", "五口通商", "条约口岸", "鸦片战争"], "source_page": "年表 82", "confidence": "high", "needs_manual_check": false}, {"id": 10, "start_year": 1861, "end_year": 1895, "century": "19世纪", "region": "中国", "country": "清朝", "event_name": "洋务运动", "description": "曾国藩、李鸿章等推行洋务运动，创办江南制造总局、轮船招商局等官督商办企业，引入西方军事与工业技术。", "category": "industry", "category_cn": "工业", "economic_mechanism": "政府主导的工业化尝试，官督商办模式融合官僚资本与私人资本；技术引进带动近代工业萌芽但受制度约束。", "thinking_angle": "技术引进的制度瓶颈：洋务运动只引进了技术层面的“器物”，没有改革制度层面（产权、法律），因此未能实现真正的工业化转型。", "math_account_angle": "用索洛增长模型分解：洋务运动提高了技术进步（A）但未改变制度效率，全要素生产率提升有限——技术与制度的互补性。", "english_keywords": ["Self-Strengthening Movement", "industrialization", "technology transfer", "government enterprise"], "keywords": ["洋务运动", "工业化", "技术引进", "官督商办"], "source_page": "年表 85-86", "confidence": "high", "needs_manual_check": false}, {"id": 11, "start_year": 624, "end_year": 624, "century": "7世纪", "region": "中国", "country": "唐朝", "event_name": "唐朝均田制与租庸调制", "description": "唐高祖颁布均田令和租庸调制，按丁授田（每丁100亩），以租（粟）、庸（役）、调（绢）征收赋税。", "category": "institution", "category_cn": "制度", "economic_mechanism": "均田制保证每个农民获得基本生产资料，租庸调制建立稳定的财政收入流，形成农业社会的基础经济循环。", "thinking_angle": "土地分配与财政汲取的平衡艺术：均田制兼具社会保障和财政征收功能，但土地私有化趋势最终瓦解了该制度——制度内生的不稳定性。", "math_account_angle": "用激励相容约束分析：均田制的可持续性要求农民不逃离土地、官员不隐瞒户籍，当监管成本上升时，制度自我瓦解。", "english_keywords": ["equal-field system", "land distribution", "tax in kind", "Tang Dynasty"], "keywords": ["均田制", "土地分配", "租庸调", "唐朝"], "source_page": "年表 46", "confidence": "high", "needs_manual_check": false}, {"id": 12, "start_year": 755, "end_year": 763, "century": "8世纪", "region": "中国", "country": "唐朝", "event_name": "安史之乱", "description": "安禄山、史思明发动叛乱，唐朝由盛转衰，北方经济遭受严重破坏，人口大量南迁。", "category": "war", "category_cn": "战争", "economic_mechanism": "大规模战争摧毁北方基础设施和人口，经济重心加速南移；藩镇割据导致财政分散、中央控制力下降。", "thinking_angle": "战争作为经济重心的重塑力量：安史之乱后中国经济重心从黄河流域转向长江流域，这一格局延续至今。", "math_account_angle": "用经济地理学的核心-边缘模型：安史之乱作为外生冲击改变了南北的相对吸引力，导致经济活动的空间再配置。", "english_keywords": ["An Lushan Rebellion", "economic center shift", "population migration", "Tang Dynasty"], "keywords": ["安史之乱", "经济重心南移", "人口迁移", "唐朝"], "source_page": "年表 48", "confidence": "high", "needs_manual_check": false}, {"id": 13, "start_year": 1069, "end_year": 1085, "century": "11世纪", "region": "中国", "country": "北宋", "event_name": "王安石变法", "description": "王安石推行青苗法、市易法、免役法等新法，旨在增加财政收入、减轻农民负担、加强国家干预经济。", "category": "institution", "category_cn": "制度", "economic_mechanism": "青苗法提供农业贷款（春贷秋还），市易法调控物价，免役法改徭役为雇役——国家深度介入市场经济。", "thinking_angle": "政府干预的效率边界：王安石的“国家资本主义”改革超前了800年，但执行中的腐败和强制问题说明了政府干预的局限性。", "math_account_angle": "用信贷配给理论分析青苗法：农民在私人借贷市场面临高利率和信贷约束，政府提供贷款能改善信贷配给但可能产生挤出效应。", "english_keywords": ["Wang Anshi", "New Policies", "state intervention", "agricultural credit"], "keywords": ["王安石", "变法", "政府干预", "农业信贷"], "source_page": "年表 56", "confidence": "high", "needs_manual_check": false}, {"id": 14, "start_year": 1127, "end_year": 1127, "century": "12世纪", "region": "中国", "country": "南宋", "event_name": "靖康之变与宋室南渡", "description": "金军攻破汴京，北宋灭亡，宋高宗南渡建都临安，南宋建立，中国经济重心彻底南移。", "category": "war", "category_cn": "战争", "economic_mechanism": "政治中心南迁加速了南方经济开发，南宋海上贸易空前繁荣，泉州、广州成为世界级港口。", "thinking_angle": "政治冲击对经济地理的锁定效应：靖康之变后中国经济重心南移被彻底锁定，即使后来政治中心北移也未能逆转。", "math_account_angle": "用路径依赖分析：宋室南渡是南方经济超越北方的关键转折点，之后的集聚效应产生了锁定（lock-in）效果。", "english_keywords": ["Jingkang Incident", "economic shift south", "maritime trade", "Southern Song"], "keywords": ["靖康之变", "经济南移", "海上贸易", "南宋"], "source_page": "年表 58", "confidence": "high", "needs_manual_check": false}, {"id": 15, "start_year": 1581, "end_year": 1581, "century": "16世纪", "region": "中国", "country": "明朝", "event_name": "张居正推行一条鞭法", "description": "张居正在全国推行一条鞭法，将各种赋税徭役合并统一征收，以银两折算，简化税制。", "category": "institution", "category_cn": "制度", "economic_mechanism": "赋税货币化简化征收流程，降低征税成本；白银成为主要税赋媒介，进一步推动货币经济化。", "thinking_angle": "财政改革的“简化”原则：一条鞭法成功的关键是大幅简化了税制（合并税种、统一征收），降低了纳税人的遵从成本和官员的自由裁量权。", "math_account_angle": "用机制设计理论分析：一条鞭法减少了税制的维度（多税种→单税种），降低了信息租金，减少了寻租空间。", "english_keywords": ["Single Whip Reform", "tax simplification", "silver standard", "fiscal reform"], "keywords": ["一条鞭法", "税制简化", "白银", "张居正"], "source_page": "年表 69", "confidence": "high", "needs_manual_check": false}, {"id": 16, "start_year": 1683, "end_year": 1684, "century": "17世纪", "region": "中国", "country": "清朝", "event_name": "清朝统一台湾与开海贸易", "description": "施琅率军攻占台湾，康熙帝随后开放海禁，设立粤海关、闽海关、浙海关、江海关四海关管理对外贸易。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "统一台湾消除沿海安全隐患后开放贸易，设立海关制度管理进出口，广州成为对外贸易中心。", "thinking_angle": "安全与贸易的权衡：清朝的开海政策以国家安全为前提（先平台湾、后开海），说明国际贸易的前提往往是地缘安全的保障。", "math_account_angle": "用安全-贸易可能性边界分析：国家安全水平是贸易开放的前提条件，清政府的决策点处在安全约束线上。", "english_keywords": ["Taiwan unification", "maritime trade", "customs system", "Qing Dynasty"], "keywords": ["统一台湾", "开海贸易", "海关制度", "清朝"], "source_page": "年表 73", "confidence": "high", "needs_manual_check": false}, {"id": 17, "start_year": 1741, "end_year": 1776, "century": "18世纪", "region": "中国", "country": "清朝", "event_name": "清朝人口爆发（康乾盛世）", "description": "康乾盛世期间中国人口从约1.5亿激增至约3亿，番薯、玉米等高产作物的推广是人口增长的关键因素。", "category": "population", "category_cn": "人口", "economic_mechanism": "新大陆作物引入提高土地产出率，突破马尔萨斯陷阱的食物供给上限，支撑人口翻倍增长。", "thinking_angle": "技术冲击对人口结构的影响：美洲作物传入中国是一次供给侧冲击，但人口过快增长又导致人均资源下降，陷入“高水平均衡陷阱”。", "math_account_angle": "用马尔萨斯增长模型分析：食物供给增长（F）因新作物外生增长，人口（N）随之增长直至人均产出回到 subsistence level。", "english_keywords": ["population explosion", "New World crops", "Malthusian trap", "High-Level Equilibrium Trap"], "keywords": ["人口爆发", "美洲作物", "马尔萨斯陷阱", "康乾盛世"], "source_page": "年表 76", "confidence": "high", "needs_manual_check": false}, {"id": 18, "start_year": 1851, "end_year": 1864, "century": "19世纪", "region": "中国", "country": "清朝", "event_name": "太平天国运动", "description": "洪秀全发动太平天国起义，定都天京，控制江南半壁十三年，中国近代规模最大的内战。", "category": "war", "category_cn": "战争", "economic_mechanism": "内战摧毁了长江中下游经济，人口损失数千万，清政府财政濒临崩溃，被迫开征厘金（地方商业税）。", "thinking_angle": "战争对财政制度的意外影响：太平天国迫使清廷下放财税权力给地方，导致了晚清“督抚专政”格局和央地财政关系的变化。", "math_account_angle": "用财政联邦主义分析：战争冲击下中央无力提供地方秩序，地方自筹资金导致事实上的财政分权——分权的“紧急状态起源”。", "english_keywords": ["Taiping Rebellion", "civil war", "likin tax", "fiscal decentralization"], "keywords": ["太平天国", "内战", "厘金", "财政分权"], "source_page": "年表 84", "confidence": "high", "needs_manual_check": false}, {"id": 19, "start_year": 1895, "end_year": 1895, "century": "19世纪", "region": "中国", "country": "清朝", "event_name": "马关条约与允许在华设厂", "description": "中日《马关条约》允许日本在华开办工厂，其他国家援引最惠国待遇获得同等权利，列强对华资本输出合法化。", "category": "industry", "category_cn": "工业", "economic_mechanism": "外资设厂合法化带来外国资本和技术，加速中国近代工业发展，但也挤压了民族工业的生存空间。", "thinking_angle": "制度变迁的“外部压力”逻辑：马关条约的设厂条款是中国被迫开放资本市场的转折点，外部压力催生了本土工业化的加速。", "math_account_angle": "用 FDI 技术溢出模型分析：外资设厂带来技术转移和管理经验，但本土企业能否受益取决于吸收能力（absorptive capacity）。", "english_keywords": ["Treaty of Shimonoseki", "foreign investment", "FDI", "industrialization"], "keywords": ["马关条约", "外国投资", "资本输出", "工业化"], "source_page": "年表 88", "confidence": "high", "needs_manual_check": false}, {"id": 20, "start_year": 476, "end_year": 476, "century": "5世纪", "region": "欧洲", "country": "西罗马帝国", "event_name": "西罗马帝国灭亡", "description": "日耳曼将领奥多亚塞废黜末代皇帝罗慕路斯·奥古斯都，西罗马帝国灭亡，欧洲进入中世纪。", "category": "war", "category_cn": "战争", "economic_mechanism": "帝国崩溃导致欧洲统一市场瓦解，长途贸易萎缩，经济体系从货币经济退回自然经济，城市化水平大幅下降。", "thinking_angle": "政治统一体的经济价值：罗马帝国提供了一个跨越地中海的大市场（古版全球化），它的崩溃导致经济“逆全球化”，贸易网络断裂。", "math_account_angle": "用最优货币区（OCA）理论分析：罗马帝国的统一货币和贸易网络构成了一个最优货币区，其崩溃导致交易成本急剧上升。", "english_keywords": ["Fall of Rome", "economic collapse", "de-urbanization", "Dark Ages"], "keywords": ["罗马灭亡", "经济崩溃", "逆城市化", "中世纪"], "source_page": "年表 32", "confidence": "high", "needs_manual_check": false}, {"id": 21, "start_year": 800, "end_year": 800, "century": "9世纪", "region": "欧洲", "country": "法兰克王国", "event_name": "查理曼帝国建立", "description": "教皇为查理曼加冕称帝，法兰克王国成为涵盖西欧大部分地区的帝国，推动封建庄园经济发展。", "category": "institution", "category_cn": "制度", "economic_mechanism": "封建庄园制成为基本经济单元——领主提供保护、农奴提供劳动；自给自足、缺乏贸易的经济模式。", "thinking_angle": "封建制的经济逻辑：在中央权威缺失、暴力频繁的环境中，封建庄园是降低保护成本和交易成本的一种制度安排。", "math_account_angle": "用安全-效率权衡分析封建制：庄园制在安全供给上有效率（规模效应），但在资源配置上无效率（缺乏贸易和专业化）。", "english_keywords": ["Charlemagne", "feudalism", "manorial system", "medieval economy"], "keywords": ["查理曼", "封建制度", "庄园经济", "中世纪"], "source_page": "年表 47", "confidence": "high", "needs_manual_check": false}, {"id": 22, "start_year": 1096, "end_year": 1291, "century": "11-13世纪", "region": "欧洲", "country": "西欧", "event_name": "十字军东征", "description": "罗马教廷发动多次十字军东征，试图从穆斯林手中收复圣地，同时打开了东方贸易通道。", "category": "war", "category_cn": "战争", "economic_mechanism": "十字军东征重新打开了地中海贸易路线，意大利城邦（威尼斯、热那亚）垄断东方贸易，积累巨额财富。", "thinking_angle": "战争的贸易外溢效应：以宗教为名的战争意外地重启了东西方贸易，威尼斯等城邦成为最大赢家——战争的经济受益者常非参战方。", "math_account_angle": "用贸易中间商模型分析：威尼斯作为东西方贸易的中介，利用地理位置优势获取垄断租金，其利润可建模为中间商差价。", "english_keywords": ["Crusades", "Mediterranean trade", "Venice", "trade route"], "keywords": ["十字军", "地中海贸易", "威尼斯", "贸易路线"], "source_page": "年表 51", "confidence": "high", "needs_manual_check": false}, {"id": 23, "start_year": 1202, "end_year": 1204, "century": "13世纪", "region": "欧洲", "country": "威尼斯", "event_name": "威尼斯攻克君士坦丁堡（第四次十字军）", "description": "威尼斯利用债务关系控制和操纵第四次十字军，转而洗劫基督教城市君士坦丁堡，摧毁拜占庭的商业竞争对手。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "威尼斯通过控制十字军的运输和补给，将十字军变为消除商业竞争对手的工具，确立了地中海贸易霸权。", "thinking_angle": "债务作为控制工具：威尼斯人用“债务锁链”操纵十字军——当十字军无力偿还运输费用时，威尼斯以债务减免换取军事行动控制权。", "math_account_angle": "用债务契约和道德风险模型分析：威尼斯作为债权人利用债务约束改变了借款人的行为，直至控制借款人的决策权。", "english_keywords": ["Fourth Crusade", "Venice", "Constantinople", "debt manipulation"], "keywords": ["第四次十字军", "威尼斯", "君士坦丁堡", "债务控制"], "source_page": "年表 53", "confidence": "high", "needs_manual_check": false}, {"id": 24, "start_year": 1347, "end_year": 1351, "century": "14世纪", "region": "欧洲", "country": "欧洲", "event_name": "黑死病席卷欧洲", "description": "鼠疫大流行导致欧洲人口减少约1/3（约2500万人），劳动力极度短缺，社会经济结构发生深刻变化。", "category": "natural_disaster", "category_cn": "自然灾害", "economic_mechanism": "劳动力锐减导致工资大幅上涨、地租下降，农奴制加速瓦解——劳动力稀缺性改变改变了劳资议价能力。", "thinking_angle": "人口冲击的制度变革效应：黑死病后劳动力短缺提高了劳动者的议价能力，成为西欧农奴制瓦解和资本主义萌芽的关键催化剂。", "math_account_angle": "用要素替代弹性分析：黑死病后劳动力相对价格上升，激励了节约劳动的技术创新——这是诱致性技术变迁（Hicks-中性）的典型案例。", "english_keywords": ["Black Death", "labor shortage", "serfdom decline", "demographic shock"], "keywords": ["黑死病", "劳动力短缺", "农奴制瓦解", "人口冲击"], "source_page": "年表 58", "confidence": "high", "needs_manual_check": false}, {"id": 25, "start_year": 1453, "end_year": 1453, "century": "15世纪", "region": "欧洲", "country": "拜占庭帝国/奥斯曼帝国", "event_name": "君士坦丁堡陷落", "description": "奥斯曼帝国攻陷君士坦丁堡，拜占庭帝国灭亡，欧洲通往东方的陆路贸易通道受阻。", "category": "war", "category_cn": "战争", "economic_mechanism": "传统陆上丝绸之路被奥斯曼阻断，欧洲各国被迫寻找海上新航路，间接推动了大航海时代。", "thinking_angle": "贸易垄断的意外后果：奥斯曼垄断东方商路反而倒逼欧洲开辟海上新航路——垄断在短期内获利，但长期会激励竞争者寻找替代路径。", "math_account_angle": "用寻路博弈模型分析：奥斯曼控制陆路通道相当于提高了传统路线的通行成本，欧洲各国的理性回应是寻找高投资但低长期成本的新路径。", "english_keywords": ["Fall of Constantinople", "Silk Road blocked", "Age of Discovery", "Ottoman Empire"], "keywords": ["君士坦丁堡", "丝绸之路受阻", "大航海时代", "奥斯曼帝国"], "source_page": "年表 60", "confidence": "high", "needs_manual_check": false}, {"id": 26, "start_year": 1492, "end_year": 1492, "century": "15世纪", "region": "欧洲", "country": "西班牙", "event_name": "哥伦布发现新大陆", "description": "哥伦布在西班牙王室资助下西航抵达美洲，开启欧洲对新大陆的殖民和掠夺，世界历史进入新阶段。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "美洲金银大量流入欧洲（价格革命），引发西欧长达一个世纪的通货膨胀，但也为资本主义积累提供了原始资本。", "thinking_angle": "货币供给冲击的分配效应：美洲白银涌入导致价格上涨，但不同社会群体受通胀影响不均衡——固定收入者受损、工商业者受益。", "math_account_angle": "用货币数量论 MV=PT 解释价格革命：M（白银供给）大幅增长，在 V 和 T 短期不变的情况下，P（价格水平）必然上涨。", "english_keywords": ["Columbus", "New World", "Price Revolution", "silver inflow"], "keywords": ["哥伦布", "新大陆", "价格革命", "白银流入"], "source_page": "年表 62", "confidence": "high", "needs_manual_check": false}, {"id": 27, "start_year": 1517, "end_year": 1517, "century": "16世纪", "region": "欧洲", "country": "德意志", "event_name": "马丁·路德发布《九十五条论纲》", "description": "马丁·路德在维滕贝格教堂大门上张贴《九十五条论纲》，抨击赎罪券交易，引发宗教改革。", "category": "thought", "category_cn": "思想", "economic_mechanism": "宗教改革打破教会对思想和经济活动的垄断，新教伦理强调节俭、勤奋和理性经营，被视为资本主义精神的文化基础。", "thinking_angle": "思想观念的经济影响：韦伯命题的核心——宗教改革塑造的价值观改变了经济行为，文化观念作为经济发展的深层变量。", "math_account_angle": "用信念-行为反馈模型：新教伦理改变了个人对工作的偏好函数（从休闲偏好转向劳动偏好），进而影响宏观储蓄率和投资率。", "english_keywords": ["Martin Luther", "Reformation", "Protestant ethic", "capitalism"], "keywords": ["马丁·路德", "宗教改革", "新教伦理", "资本主义"], "source_page": "年表 64", "confidence": "high", "needs_manual_check": false}, {"id": 28, "start_year": 1600, "end_year": 1600, "century": "17世纪", "region": "欧洲", "country": "英国", "event_name": "英国东印度公司成立", "description": "伊丽莎白一世颁发特许状，成立英国东印度公司，赋予其对东印度贸易的垄断权，成为近代股份公司的先驱。", "category": "finance", "category_cn": "金融", "economic_mechanism": "股份公司制度通过分散风险、汇集资本支持长途贸易；有限责任制度降低了投资风险，是金融创新的里程碑。", "thinking_angle": "制度创新与殖民扩张的关系：东印度公司不是纯粹的“企业”，而是一个拥有军队、铸币权和外交权的“特许公司”，政商合一的特殊组织。", "math_account_angle": "用委托-代理模型分析东印度公司：股东（委托人）→董事会→海外经理（代理人）的多层委托链条产生了严重的信息不对称和代理成本。", "english_keywords": ["East India Company", "joint-stock company", "limited liability", "corporate governance"], "keywords": ["东印度公司", "股份公司", "有限责任", "公司治理"], "source_page": "年表 67", "confidence": "high", "needs_manual_check": false}, {"id": 29, "start_year": 1609, "end_year": 1609, "century": "17世纪", "region": "欧洲", "country": "荷兰", "event_name": "阿姆斯特丹证券交易所成立", "description": "荷兰建立世界上第一个证券交易所——阿姆斯特丹证券交易所，为东印度公司股票提供交易市场。", "category": "finance", "category_cn": "金融", "economic_mechanism": "证券二级市场提高了资产流动性，降低了资本成本；价格发现功能将分散信息汇集为市场价格信号。", "thinking_angle": "金融市场的本质是信息聚合器：阿姆斯特丹交易所的创新在于它创造了一个持续价格发现的机制，这比交易本身更重要。", "math_account_angle": "用有效市场假说（EMH）框架分析：17世纪阿姆斯特丹市场的价格已经展现了随机游走特征——早期有效市场的雏形。", "english_keywords": ["Amsterdam Stock Exchange", "secondary market", "liquidity", "price discovery"], "keywords": ["阿姆斯特丹交易所", "二级市场", "流动性", "价格发现"], "source_page": "年表 68", "confidence": "high", "needs_manual_check": false}, {"id": 30, "start_year": 1637, "end_year": 1637, "century": "17世纪", "region": "欧洲", "country": "荷兰", "event_name": "荷兰郁金香狂热", "description": "荷兰郁金香球茎价格暴涨暴跌，一株稀有球茎价格一度超过阿姆斯特丹运河边的一栋豪宅，随后价格崩盘。", "category": "economic_crisis", "category_cn": "经济危机", "economic_mechanism": "投机需求脱离基本面，价格仅由更大的傻瓜预期支撑；期货合约和杠杆交易放大了泡沫的形成与破灭。", "thinking_angle": "资产泡沫的经典范式：郁金香狂热展现了泡沫的所有要素——新奇的标的物、杠杆交易、普通人参与、价格脱离基本面。", "math_account_angle": "用正反馈交易模型：价格上涨→吸引更多买家→进一步推高价格，形成正反馈循环，直到新买家枯竭导致崩盘。", "english_keywords": ["Tulip Mania", "speculative bubble", "positive feedback", "financial crisis"], "keywords": ["郁金香狂热", "投机泡沫", "正反馈", "金融危机"], "source_page": "年表 69", "confidence": "high", "needs_manual_check": false}, {"id": 31, "start_year": 1688, "end_year": 1688, "century": "17世纪", "region": "欧洲", "country": "英国", "event_name": "英国光荣革命与权利法案", "description": "威廉三世和玛丽二世共同即位，议会通过《权利法案》，确立君主立宪制，限制王权、保护产权。", "category": "institution", "category_cn": "制度", "economic_mechanism": "议会主权和司法独立为私有产权提供可靠保护，降低了投资的政治风险，为工业革命奠定了制度基础。", "thinking_angle": "制度与经济绩效的经典案例：光荣革命后英国政府借贷成本从6-10%降至3-4%，制度质量直接反映在资本市场上。", "math_account_angle": "用制度经济学量化分析：光荣革命后英国国债利率下降可量化衡量可信承诺的价值——制度可信度溢价约300-400个基点。", "english_keywords": ["Glorious Revolution", "property rights", "constitutional monarchy", "institutional economics"], "keywords": ["光荣革命", "产权保护", "君主立宪", "制度经济学"], "source_page": "年表 70", "confidence": "high", "needs_manual_check": false}, {"id": 32, "start_year": 1694, "end_year": 1694, "century": "17世纪", "region": "欧洲", "country": "英国", "event_name": "英格兰银行成立", "description": "英国议会特许成立英格兰银行，为政府战争融资提供贷款，同时发行银行券，成为现代中央银行的雏形。", "category": "finance", "category_cn": "金融", "economic_mechanism": "中央银行作为政府的最后贷款人和银行体系的监管者，降低了金融系统的系统性风险，也为战争融资提供了稳定渠道。", "thinking_angle": "金融-军事复合体：英格兰银行成立的初衷是为战争融资——现代金融体系与战争能力之间存在着深层的共生关系。", "math_account_angle": "用政府预算约束分析：英格兰银行将政府融资从强制借贷（高成本、低信用）转向市场化发债（低成本、高信用），优化了跨期预算约束。", "english_keywords": ["Bank of England", "central bank", "war financing", "monetary policy"], "keywords": ["英格兰银行", "中央银行", "战争融资", "货币政策"], "source_page": "年表 71", "confidence": "high", "needs_manual_check": false}, {"id": 33, "start_year": 1760, "end_year": 1840, "century": "18-19世纪", "region": "欧洲", "country": "英国", "event_name": "英国工业革命", "description": "以蒸汽机、纺织机械、铁路为核心的技术革命，英国从农业社会转型为工业社会，人类进入工业时代。", "category": "industry", "category_cn": "工业", "economic_mechanism": "机械化大幅提高生产率，工厂制度取代家庭手工业，城市化加速，社会结构从农业为主转向工业为主。", "thinking_angle": "经济起飞的大分流：为什么工业革命发生在英国而非中国？制度（产权保护）、资源（煤炭区位）、市场（殖民地贸易）的共同作用。", "math_account_angle": "用总量生产函数 Y=AF(K,L) 分析：工业革命是 A（全要素生产率）的持续增长——突破了前工业时代的增长上限。", "english_keywords": ["Industrial Revolution", "steam engine", "mechanization", "economic growth"], "keywords": ["工业革命", "蒸汽机", "机械化", "经济增长"], "source_page": "年表 74-80", "confidence": "high", "needs_manual_check": false}, {"id": 34, "start_year": 1776, "end_year": 1776, "century": "18世纪", "region": "欧洲", "country": "英国", "event_name": "亚当·斯密发表《国富论》", "description": "亚当·斯密出版《国民财富的性质和原因的研究》（简称《国富论》），奠基现代经济学。", "category": "thought", "category_cn": "思想", "economic_mechanism": "提出看不见的手概念，论证分工提高生产率、自由市场配置资源效率、政府只需扮演守夜人角色。", "thinking_angle": "经济学作为独立学科的诞生：斯密将道德哲学与经济活动分离，构建了第一个系统的经济分析框架。", "math_account_angle": "用分工与专业化模型：斯密的分工受市场范围限制的定理（Smithian growth）后来被杨格和杨小凯形式化为新兴古典经济学。", "english_keywords": ["Adam Smith", "Wealth of Nations", "invisible hand", "division of labor"], "keywords": ["亚当·斯密", "国富论", "看不见的手", "分工"], "source_page": "年表 76", "confidence": "high", "needs_manual_check": false}, {"id": 35, "start_year": 1789, "end_year": 1799, "century": "18世纪", "region": "欧洲", "country": "法国", "event_name": "法国大革命", "description": "法国第三等级发动革命，推翻君主专制，颁布《人权宣言》，建立共和政体，引发欧洲政治版图剧变。", "category": "war", "category_cn": "战争", "economic_mechanism": "革命废除封建特权、改革土地制度、推行统一度量衡和国内贸易自由化，为资本主义发展扫清障碍。", "thinking_angle": "政治革命的经济根源：法国大革命的根本原因是财政危机——税收制度不公、贵族免税、王室债务累积到不可持续的程度。", "math_account_angle": "用财政危机模型分析革命阈值：当政府债务/GDP超过临界值且税收能力不足以还本付息时，财政危机→政治危机→革命。", "english_keywords": ["French Revolution", "feudal abolition", "fiscal crisis", "bourgeoisie"], "keywords": ["法国大革命", "废除封建", "财政危机", "资产阶级"], "source_page": "年表 77", "confidence": "high", "needs_manual_check": false}, {"id": 36, "start_year": 1815, "end_year": 1815, "century": "19世纪", "region": "欧洲", "country": "英国", "event_name": "英国《谷物法》与争论", "description": "英国通过《谷物法》对进口谷物征收高关税以保护地主利益，引发关于自由贸易与保护主义的长期经济辩论。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "高关税保护地主阶级但提高工业劳动力成本，损害工业资产阶级利益——利益集团之争的经典案例。", "thinking_angle": "利益集团与贸易政策：《谷物法》之争是地主阶级 vs 工业资产阶级的利益博弈，最终工业资产阶级胜出——经济发展改变政治权力格局。", "math_account_angle": "用斯托尔珀-萨缪尔森定理分析：谷物关税提高土地相对收益、降低劳动相对收益——贸易政策的要素收入分配效应。", "english_keywords": ["Corn Laws", "protectionism", "free trade", "interest groups"], "keywords": ["谷物法", "贸易保护", "自由贸易", "利益集团"], "source_page": "年表 79", "confidence": "high", "needs_manual_check": false}, {"id": 37, "start_year": 1846, "end_year": 1846, "century": "19世纪", "region": "欧洲", "country": "英国", "event_name": "英国废除《谷物法》", "description": "在反谷物法同盟多年推动下，英国议会投票废除《谷物法》，转向自由贸易政策，开启19世纪全球化。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "废除关税降低食品价格和工业成本，英国转向以工业制成品换取农产品的自由贸易格局，推动国际分工。", "thinking_angle": "政策变迁的政治经济学：《谷物法》废除是利益集团力量对比变化的产物——工业化使地主阶级的政治影响力相对下降。", "math_account_angle": "用赫克歇尔-俄林模型分析：英国放弃农业、专注工业制造，是其要素禀赋（资本和劳动力相对土地丰富）决定的比较优势。", "english_keywords": ["Corn Law repeal", "free trade", "Manchester School", "globalization"], "keywords": ["谷物法废除", "自由贸易", "曼彻斯特学派", "全球化"], "source_page": "年表 80", "confidence": "high", "needs_manual_check": false}, {"id": 38, "start_year": 1848, "end_year": 1848, "century": "19世纪", "region": "欧洲", "country": "德意志", "event_name": "马克思与恩格斯发表《共产党宣言》", "description": "马克思和恩格斯受共产主义者同盟委托发表《共产党宣言》，系统阐述了历史唯物主义和科学社会主义理论。", "category": "thought", "category_cn": "思想", "economic_mechanism": "提出资本主义积累的两极化趋势（资本集中与贫困积累）、周期性经济危机的根源（生产过剩）、以及公有制替代方案。", "thinking_angle": "对资本主义的批判框架：马克思主义提供了分析资本主义内在矛盾的最完整理论体系，至今仍是批判性经济分析的重要工具。", "math_account_angle": "用利润率下降趋势建模：马克思的资本有机构成提高→一般利润率下降的理论，可形式化为一个两部门再生产模型。", "english_keywords": ["Communist Manifesto", "Marx", "class struggle", "capitalism critique"], "keywords": ["共产党宣言", "马克思", "阶级斗争", "资本主义批判"], "source_page": "年表 81", "confidence": "high", "needs_manual_check": false}, {"id": 39, "start_year": 1859, "end_year": 1859, "century": "19世纪", "region": "欧洲", "country": "英国", "event_name": "达尔文发表《物种起源》", "description": "查尔斯·达尔文出版《物种起源》，提出自然选择理论，深刻影响了社会科学（包括经济学）的思维方式。", "category": "thought", "category_cn": "思想", "economic_mechanism": "自然选择理论被斯宾塞等人发展为社会达尔文主义，影响自由竞争理论；进化论也启发了制度演化理论。", "thinking_angle": "生物学对经济学的启示：达尔文的自然选择与市场竞争之间存在深刻的类比——适者生存既是生物规律也是市场规律。", "math_account_angle": "用演化博弈论建模：经济制度和企业竞争可看作一个复制者动态（replicator dynamics）过程，效率高的制度/企业在竞争中胜出。", "english_keywords": ["On the Origin of Species", "natural selection", "social Darwinism", "evolutionary economics"], "keywords": ["物种起源", "自然选择", "社会达尔文主义", "演化经济学"], "source_page": "年表 83", "confidence": "high", "needs_manual_check": false}, {"id": 40, "start_year": 1873, "end_year": 1879, "century": "19世纪", "region": "欧洲", "country": "德意志", "event_name": "德意志帝国统一与工业化", "description": "普鲁士统一德意志各邦，建立德意志帝国，迅速推进工业化，成为欧洲第一大工业国。", "category": "industry", "category_cn": "工业", "economic_mechanism": "政治统一消除了内部关税壁垒，形成统一的国内市场；铁路建设带动钢铁、煤炭等重工业发展。", "thinking_angle": "政治统一的市场效应：德意志关税同盟（Zollverein）先于政治统一——经济一体化往往走在政治一体化之前。", "math_account_angle": "用新经济地理学（NEG）分析：德国统一后经济活动向鲁尔区等工业中心集聚，形成核心-边缘格局。", "english_keywords": ["German unification", "Zollverein", "industrialization", "railways"], "keywords": ["德国统一", "关税同盟", "工业化", "铁路"], "source_page": "年表 84", "confidence": "high", "needs_manual_check": false}, {"id": 41, "start_year": 622, "end_year": 622, "century": "7世纪", "region": "中东", "country": "阿拉伯半岛", "event_name": "希吉拉（伊斯兰历纪元）", "description": "穆罕默德从麦加迁徙至麦地那，建立伊斯兰公社（乌玛），伊斯兰教开始政治与经济扩张。", "category": "institution", "category_cn": "制度", "economic_mechanism": "伊斯兰教义建立统一的法律框架（沙里亚法），规范商业行为、契约执行和财产继承，降低交易成本。", "thinking_angle": "宗教作为制度基础设施：伊斯兰教不只是一套信仰体系，更是一套涵盖商业、金融、继承的完整制度安排。", "math_account_angle": "用制度经济学分析：沙里亚法的契约执行规则（如禁止利息、风险共担）形成了独特的经济治理模式。", "english_keywords": ["Hijra", "Islam", "Sharia", "institutional economics"], "keywords": ["希吉拉", "伊斯兰", "沙里亚法", "制度经济学"], "source_page": "年表 44", "confidence": "high", "needs_manual_check": false}, {"id": 42, "start_year": 750, "end_year": 1258, "century": "8-13世纪", "region": "中东", "country": "阿拉伯帝国", "event_name": "阿拔斯王朝与巴格达黄金时代", "description": "阿拔斯王朝定都巴格达，建立跨亚非欧的庞大帝国，巴格达成为世界科学、文化和贸易中心。", "category": "culture", "category_cn": "文化", "economic_mechanism": "巴格达地处丝绸之路和海上贸易路线的交汇点，贸易中转和金融服务带来巨额财富，支持了文化和科学发展。", "thinking_angle": "地理位置与经济繁荣：巴格达的繁荣本质上是“区位租金”——占据欧亚贸易十字路口的地缘优势。", "math_account_angle": "用区位理论（von Thünen / Christaller）分析：巴格达作为中心地（central place），其经济辐射范围涵盖三大洲。", "english_keywords": ["Abbasid Caliphate", "Baghdad", "Golden Age of Islam", "Silk Road"], "keywords": ["阿拔斯王朝", "巴格达", "伊斯兰黄金时代", "丝绸之路"], "source_page": "年表 47", "confidence": "high", "needs_manual_check": false}, {"id": 43, "start_year": 1258, "end_year": 1258, "century": "13世纪", "region": "中东", "country": "伊拉克", "event_name": "蒙古西征攻陷巴格达", "description": "旭烈兀率蒙古军队攻陷巴格达，阿拔斯王朝灭亡，巴格达被屠城，伊斯兰世界遭受毁灭性打击。", "category": "war", "category_cn": "战争", "economic_mechanism": "巴格达被毁导致丝绸之路贸易网络中断，中东地区经济重心从两河流域向开罗和大马士革转移。", "thinking_angle": "战争对经济中心的毁灭性重置：蒙古西征摧毁了巴格达作为贸易中枢的地位，导致中东经济地理格局的永久性改变。", "math_account_angle": "用经济地理的间断均衡模型：战争冲击将一个稳定的经济均衡（巴格达为中心）推至另一个均衡（开罗为中心）。", "english_keywords": ["Mongol invasion", "Fall of Baghdad", "Silk Road disruption", "economic geography"], "keywords": ["蒙古西征", "巴格达沦陷", "丝绸之路中断", "经济地理"], "source_page": "年表 55", "confidence": "high", "needs_manual_check": false}, {"id": 44, "start_year": 1299, "end_year": 1922, "century": "13-20世纪", "region": "中东", "country": "土耳其", "event_name": "奥斯曼帝国建立与扩张", "description": "奥斯曼一世建立奥斯曼帝国，此后六个世纪扩张为横跨欧亚非三大洲的帝国，控制东西方贸易路线。", "category": "war", "category_cn": "战争", "economic_mechanism": "奥斯曼帝国通过对东西方贸易征税（转口税）获得巨额财政收入，军事扩张与经济掠夺相互促进。", "thinking_angle": "军事帝国的财政基础：奥斯曼帝国依赖“征服经济”——通过不断扩张获取新土地和税收来源来维持军事机器。", "math_account_angle": "用财政-军事模型：奥斯曼帝国的生命周期可用扩张期税收递增→停滞期税收递减→衰退期财政危机的三阶段建模。", "english_keywords": ["Ottoman Empire", "tax farming", "tribute economy", "military expansion"], "keywords": ["奥斯曼帝国", "包税制", "贡赋经济", "军事扩张"], "source_page": "年表 59", "confidence": "high", "needs_manual_check": false}, {"id": 45, "start_year": 1856, "end_year": 1856, "century": "19世纪", "region": "中东", "country": "奥斯曼帝国", "event_name": "奥斯曼帝国颁布《土地法》", "description": "奥斯曼帝国颁布《土地法》，规范土地所有权制度，试图通过产权改革振兴农业经济。", "category": "law", "category_cn": "法律", "economic_mechanism": "产权明晰化理论上可以提高土地投资激励和农业效率，但实际执行中受制于传统习惯法和地方势力。", "thinking_angle": "法律移植的困境：奥斯曼的土地法是欧洲产权概念的移植，但旧有的米勒特制度和传统习惯法使其效果大打折扣。", "math_account_angle": "用产权经济学的激励效应分析：产权安全性（security of tenure）与农业投资之间存在正相关关系——Alchian-Demsetz 框架。", "english_keywords": ["Ottoman Land Code", "property rights", "land reform", "agriculture"], "keywords": ["奥斯曼土地法", "产权", "土地改革", "农业"], "source_page": "年表 83", "confidence": "medium", "needs_manual_check": false}, {"id": 46, "start_year": 321, "end_year": 185, "century": "前4-前2世纪", "region": "南亚", "country": "印度", "event_name": "孔雀王朝与统一市场", "description": "旃陀罗笈多建立孔雀王朝，阿育王统治时期几乎统一整个印度次大陆，促进内部贸易和经济交流。", "category": "institution", "category_cn": "制度", "economic_mechanism": "政治统一减少内部贸易壁垒，帝国修建的道路网络降低了运输成本，商品和思想在广阔区域内自由流通。", "thinking_angle": "统一大市场的古代版本：孔雀王朝提供了一个巨大的统一市场，类似于秦朝统一中国——经济一体化的政治前提。", "math_account_angle": "用市场整合程度指标分析：孔雀王朝时期的粮食价格在不同地区的差异显著缩小，反映了市场一体化程度的提高。", "english_keywords": ["Maurya Empire", "Ashoka", "market integration", "trade routes"], "keywords": ["孔雀王朝", "阿育王", "市场一体化", "贸易路线"], "source_page": "年表 30", "confidence": "high", "needs_manual_check": false}, {"id": 47, "start_year": 1526, "end_year": 1707, "century": "16-18世纪", "region": "南亚", "country": "印度", "event_name": "莫卧儿帝国与印度经济", "description": "巴布尔建立莫卧儿帝国，阿克巴大帝推行改革，印度成为当时世界最大的经济体之一（GDP占全球约25%）。", "category": "institution", "category_cn": "制度", "economic_mechanism": "阿克巴推行曼萨卜达里制度（军事官僚制）和标准化土地税制，统一度量衡，促进国内贸易。", "thinking_angle": "帝国经济的规模效应：莫卧儿帝国时期印度GDP占全球1/4，但人均GDP并未显著增长——“大国≠富国”。", "math_account_angle": "用 Maddison 数据反推：1600年印度GDP约750亿国际元（1990年价格），人口约1.4亿，人均约535——低于同期西欧水平。", "english_keywords": ["Mughal Empire", "Akbar", "economic output", "land tax"], "keywords": ["莫卧儿帝国", "阿克巴", "经济产出", "土地税"], "source_page": "年表 63", "confidence": "high", "needs_manual_check": false}, {"id": 48, "start_year": 1757, "end_year": 1757, "century": "18世纪", "region": "南亚", "country": "印度", "event_name": "普拉西战役——英国征服印度开端", "description": "克莱武率领的东印度公司军队在普拉西战役击败孟加拉军队，英国开始对印度的殖民统治和经济掠夺。", "category": "war", "category_cn": "战争", "economic_mechanism": "殖民统治导致印度财富大量流失（tribute drain），传统手工业被摧毁，印度从工业品出口国变为原材料供应国。", "thinking_angle": "殖民主义的“逆向经济转型”：英国统治前印度是世界棉纺织品的出口大国，殖民政策人为地“去工业化”了印度。", "math_account_angle": "用tribute drain模型量化：18世纪末至19世纪，印度向英国净转移的财富估计占印度GDP的1-2%/年，相当于持续的资本外流。", "english_keywords": ["Battle of Plassey", "British Raj", "deindustrialization", "colonial extraction"], "keywords": ["普拉西战役", "英国殖民", "去工业化", "殖民掠夺"], "source_page": "年表 74", "confidence": "high", "needs_manual_check": false}, {"id": 49, "start_year": 1833, "end_year": 1833, "century": "19世纪", "region": "南亚", "country": "印度", "event_name": "东印度公司失去对华贸易垄断权", "description": "英国议会通过《印度政府法》，取消东印度公司对华贸易垄断权，公司实际进入清算阶段。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "自由贸易原则取代特许垄断公司，英国对华贸易全面放开，私人商人大量涌入，鸦片贸易量激增。", "thinking_angle": "垄断与效率的经典案例：东印度公司失去垄断权后，对华贸易量反而更快增长——竞争促进市场扩张。", "math_account_angle": "用市场结构-效率分析：从垄断到竞争导致贸易量增加和价格下降，消费者剩余（中国和英国消费者）显著增长。", "english_keywords": ["East India Company", "monopoly abolished", "China trade", "opium trade"], "keywords": ["东印度公司", "垄断废除", "对华贸易", "鸦片贸易"], "source_page": "年表 80", "confidence": "high", "needs_manual_check": false}, {"id": 50, "start_year": 1857, "end_year": 1858, "century": "19世纪", "region": "南亚", "country": "印度", "event_name": "印度民族起义与英国直接统治", "description": "印度土兵发动民族大起义，失败后英国解散东印度公司，改由王室直接统治印度（英属印度时期开始）。", "category": "war", "category_cn": "战争", "economic_mechanism": "东印度公司解散意味着长达一个世纪的公司治国模式终结，英国对印度的经济掠夺从商业垄断转向制度化殖民。", "thinking_angle": "特许公司制度的终结：东印度公司从商业公司演变为殖民政府的历史，展示了“公私不分”的制度最终会被更规范的国家治理替代。", "math_account_angle": "用组织形式效率比较：公司治国（profit-driven）vs 政府殖民（bureaucracy-driven）在长期经济攫取效率上的差异。", "english_keywords": ["Indian Rebellion", "British Raj", "Company rule", "colonial administration"], "keywords": ["印度起义", "英属印度", "公司统治", "殖民管理"], "source_page": "年表 84", "confidence": "high", "needs_manual_check": false}, {"id": 51, "start_year": 645, "end_year": 645, "century": "7世纪", "region": "东亚", "country": "日本", "event_name": "日本大化改新", "description": "孝德天皇推行大化改新，学习唐朝制度，实行公地公民制、班田收授法和租庸调制，建立中央集权国家。", "category": "institution", "category_cn": "制度", "economic_mechanism": "全面移植唐朝制度，土地国有化（班田制）和统一税制提高了国家财政汲取能力，但也面临本土适应性问题。", "thinking_angle": "制度移植的本土化挑战：大化改新照搬唐朝均田制，但日本缺乏相应的官僚体系执行，最终演变为独特的庄园制。", "math_account_angle": "用制度适应性效率分析：移植制度需要与本土制度环境（人力资本、行政能力）匹配，否则会产生制度摩擦成本。", "english_keywords": ["Taika Reform", "Tang model", "centralization", "land reform"], "keywords": ["大化改新", "唐朝模式", "中央集权", "土地改革"], "source_page": "年表 45", "confidence": "high", "needs_manual_check": false}, {"id": 52, "start_year": 1603, "end_year": 1868, "century": "17-19世纪", "region": "东亚", "country": "日本", "event_name": "江户幕府锁国体制", "description": "德川家康建立江户幕府，1635年起实施锁国政策，仅允许长崎出岛与荷兰、中国进行有限贸易。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "锁国体制下日本进入和平稳定期（Pax Tokugawa），国内贸易和农业技术发展，城市化水平提高（江户人口超百万）。", "thinking_angle": "锁国的意外正面效应：日本锁国并非完全停滞——和平环境促进了国内经济发展和本土文化繁荣（“锁国红利”）。", "math_account_angle": "用封闭经济的一般均衡模型：锁国时期的日本经济完全由国内供给和需求决定，其均衡是农业剩余最大化下的稳态。", "english_keywords": ["Sakoku", "Tokugawa shogunate", "isolation", "domestic economy"], "keywords": ["锁国", "江户幕府", "闭关锁国", "国内经济"], "source_page": "年表 68", "confidence": "high", "needs_manual_check": false}, {"id": 53, "start_year": 1853, "end_year": 1854, "century": "19世纪", "region": "东亚", "country": "日本", "event_name": "黑船来航——日本开国", "description": "美国佩里舰队驶入江户湾（黑船），以武力威胁要求日本开国，次年签订《日美和亲条约》，结束锁国。", "category": "war", "category_cn": "战争", "economic_mechanism": "开国后日本被迫纳入世界贸易体系，传统产业受冲击，但也获得了西方技术和制度的学习机会。", "thinking_angle": "外部冲击与制度变革：黑船事件是典型的“外部压力→制度变革”路径，日本在压力下选择了与清不同的应对策略。", "math_account_angle": "用制度变迁的阈值模型分析：当外部压力超过某个临界值，封闭经济的维持成本高于开放成本，制度发生跳变。", "english_keywords": ["Black Ships", "Perry Expedition", "opening of Japan", "Meiji Restoration"], "keywords": ["黑船来航", "佩里", "日本开国", "明治维新"], "source_page": "年表 82", "confidence": "high", "needs_manual_check": false}, {"id": 54, "start_year": 1868, "end_year": 1912, "century": "19世纪", "region": "东亚", "country": "日本", "event_name": "明治维新", "description": "明治天皇推行全面西化改革：废藩置县、土地私有化、引进西方工业技术、建立现代教育体系和金融制度。", "category": "institution", "category_cn": "制度", "economic_mechanism": "制度变革释放了增长潜力：土地改革确立私有产权、教育改革提升人力资本、铁路和邮电建设降低交易成本。", "thinking_angle": "成功的“压缩型工业化”：日本用40年走完欧洲200年的工业化道路——后发优势（学习、模仿、赶超）的典型。", "math_account_angle": "用增长核算（growth accounting）分解明治经济增长：资本积累贡献约50%、教育（人力资本）贡献约25%、TFP贡献约25%。", "english_keywords": ["Meiji Restoration", "industrialization", "modernization", "catch-up growth"], "keywords": ["明治维新", "工业化", "现代化", "后发增长"], "source_page": "年表 85", "confidence": "high", "needs_manual_check": false}, {"id": 55, "start_year": 1392, "end_year": 1910, "century": "14-20世纪", "region": "东亚", "country": "朝鲜", "event_name": "朝鲜王朝与科举制度", "description": "李成桂建立朝鲜王朝，全面采纳儒家思想和科举制度，形成以两班贵族为核心的社会经济结构。", "category": "institution", "category_cn": "制度", "economic_mechanism": "科举制度选拔人才但限制社会流动（只有两班子弟有资格），土地集中于少数两班手中，农业产出增长缓慢。", "thinking_angle": "制度锁定效应：朝鲜的科举和两班制度创造了稳定的社会结构，但也导致了制度僵化——效率与稳定的权衡。", "math_account_angle": "用人力资本错配模型：科举制度将大量人才导向儒家经典研究而非生产性活动，造成人力资本的非生产性配置。", "english_keywords": ["Joseon Dynasty", "civil service exam", "Yangban", "institutional rigidity"], "keywords": ["朝鲜王朝", "科举", "两班", "制度僵化"], "source_page": "年表 61", "confidence": "high", "needs_manual_check": false}, {"id": 56, "start_year": 1438, "end_year": 1533, "century": "15-16世纪", "region": "美洲", "country": "印加帝国", "event_name": "印加帝国与米塔制度", "description": "印加帝国建立横跨安第斯山脉的庞大帝国，推行米塔（Mita）劳役制度和国有化经济，没有货币和市场的计划经济。", "category": "institution", "category_cn": "制度", "economic_mechanism": "印加经济是高度指令性的计划经济：国家分配土地、征用劳役、统一调配物资，以实物再分配代替市场交换。", "thinking_angle": "没有货币和市场的经济体系：印加帝国证明了一个复杂经济体可以不依赖货币和市场运行——以行政指令替代价格机制。", "math_account_angle": "用投入产出表分析：印加帝国通过详细的行政记录（结绳记事 quipu）管理经济，本质上是前现代的投入-产出计划。", "english_keywords": ["Inca Empire", "Mita system", "command economy", "quipu"], "keywords": ["印加帝国", "米塔制度", "指令经济", "结绳记事"], "source_page": "年表 60", "confidence": "high", "needs_manual_check": false}, {"id": 57, "start_year": 1519, "end_year": 1521, "century": "16世纪", "region": "美洲", "country": "墨西哥", "event_name": "西班牙征服阿兹特克帝国", "description": "科尔特斯率西班牙殖民者征服阿兹特克帝国，掠夺大量黄金白银，美洲古文明遭受毁灭性打击。", "category": "war", "category_cn": "战争", "economic_mechanism": "美洲贵金属被大规模掠夺和开采，1521-1660年间西班牙从美洲运走约18000吨白银和200吨黄金。", "thinking_angle": "资源诅咒的历史案例：美洲金银丰富反而导致了殖民掠夺和制度扭曲——丰富的自然资源未必带来长期繁荣。", "math_account_angle": "用“资源诅咒”模型：美洲白银流入西班牙后推高了国内物价（荷兰病效应），抑制了制造业发展。", "english_keywords": ["Spanish conquest", "Aztec Empire", "silver mining", "resource curse"], "keywords": ["西班牙征服", "阿兹特克", "白银开采", "资源诅咒"], "source_page": "年表 63", "confidence": "high", "needs_manual_check": false}, {"id": 58, "start_year": 1773, "end_year": 1773, "century": "18世纪", "region": "美洲", "country": "美国", "event_name": "波士顿倾茶事件", "description": "北美殖民地居民为反对英国《茶税法》，将东印度公司茶叶倾倒入波士顿港，成为美国独立战争的导火索。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "无代表不纳税——殖民地抗议英国在无议会代表权情况下征税，税收的政治合法性是经济纠纷的核心。", "thinking_angle": "税收与政治权利的关系：波士顿倾茶事件表明，税收不仅是经济问题，更是政治问题——征税需要被征税者的政治同意。", "math_account_angle": "用公共选择理论分析：英国对殖民地征税但未给予议会代表权，违反了“税收-代表权”的对应原则，导致财政契约破裂。", "english_keywords": ["Boston Tea Party", "taxation without representation", "American Revolution", "tea tax"], "keywords": ["波士顿倾茶", "无代表不纳税", "美国革命", "茶税"], "source_page": "年表 77", "confidence": "high", "needs_manual_check": false}, {"id": 59, "start_year": 1776, "end_year": 1786, "century": "18世纪", "region": "美洲", "country": "美国", "event_name": "美国独立与建国制度设计", "description": "北美十三州宣布独立，制定宪法和联邦制，建立保护私有产权和契约自由的制度框架。", "category": "institution", "category_cn": "制度", "economic_mechanism": "宪法保障州际自由贸易、统一市场、保护知识产权（专利制度），为19世纪经济腾飞奠定制度基础。", "thinking_angle": "制度设计的长期经济后果：美国宪法通过分权制衡保护了产权和经济自由——这是“制度决定增长”的经典案例。", "math_account_angle": "用诺斯（North）的制度变迁框架：美国建国后的制度创新降低了交易成本，提高了市场效率，推动了长期经济增长。", "english_keywords": ["American Revolution", "Constitution", "property rights", "federalism"], "keywords": ["美国独立", "宪法", "产权保护", "联邦制"], "source_page": "年表 77-78", "confidence": "high", "needs_manual_check": false}, {"id": 60, "start_year": 1793, "end_year": 1793, "century": "18世纪", "region": "美洲", "country": "美国", "event_name": "惠特尼发明轧棉机", "description": "伊莱·惠特尼发明轧棉机（cotton gin），使棉花去籽效率提高50倍，极大降低了棉花加工成本。", "category": "technology", "category_cn": "技术", "economic_mechanism": "轧棉机大幅降低棉花加工成本，美国棉花产量从1790年的3000包飙升至1860年的400万包，成为全球最大棉花出口国。", "thinking_angle": "技术创新的连锁效应：轧棉机不仅改变了美国农业，还带动了英国纺织业、加速了美国南部的奴隶制扩张——技术影响远超发明者预期。", "math_account_angle": "用希克斯中性技术进步建模：轧棉机将棉花加工的生产函数向外推移，同时改变了生产要素的相对需求（增加土地和奴隶劳动需求）。", "english_keywords": ["cotton gin", "Eli Whitney", "technological innovation", "cotton economy"], "keywords": ["轧棉机", "惠特尼", "技术创新", "棉花经济"], "source_page": "年表 78", "confidence": "high", "needs_manual_check": false}, {"id": 61, "start_year": 1803, "end_year": 1803, "century": "19世纪", "region": "美洲", "country": "美国", "event_name": "美国路易斯安那购地", "description": "美国以每英亩3美分的价格从法国购入路易斯安那领土（约215万平方公里），国土面积翻倍。", "category": "institution", "category_cn": "制度", "economic_mechanism": "土地扩张实现了规模空前的低价获取优质资产，为农业西进运动和铁路建设提供了广阔空间。", "thinking_angle": "廉价土地作为经济增长投入要素：路易斯安那购地案是美国经济的“超大红利”——以极低成本获得海量生产要素。", "math_account_angle": "用土地-劳动比分析：购地后美国可耕地面积/劳动力比重大幅上升，人均产出因土地充裕而提高。", "english_keywords": ["Louisiana Purchase", "territorial expansion", "land acquisition", "westward expansion"], "keywords": ["路易斯安那购地", "领土扩张", "土地获取", "西进运动"], "source_page": "年表 79", "confidence": "high", "needs_manual_check": false}, {"id": 62, "start_year": 1862, "end_year": 1862, "century": "19世纪", "region": "美洲", "country": "美国", "event_name": "美国《宅地法》", "description": "林肯政府签署《宅地法》（Homestead Act），公民只需交纳10美元登记费即可获得160英亩西部土地。", "category": "law", "category_cn": "法律", "economic_mechanism": "近乎免费的土地分配激励了大量人口向西部迁移，促进了农业开发和铁路建设，加速了全国统一市场的形成。", "thinking_angle": "产权分配的社会契约：《宅地法》通过“耕者有其田”建立了西部开发的社会共识，土地作为社会保障降低了贫富分化。", "math_account_angle": "用农业家庭模型（Chayanov / 贝克尔）：土地免费分配降低了移民的门槛成本，改变了家庭劳动-休闲的最优决策。", "english_keywords": ["Homestead Act", "westward expansion", "land distribution", "agricultural development"], "keywords": ["宅地法", "西进运动", "土地分配", "农业发展"], "source_page": "年表 85", "confidence": "high", "needs_manual_check": false}, {"id": 63, "start_year": 1206, "end_year": 1227, "century": "13世纪", "region": "中亚", "country": "蒙古帝国", "event_name": "成吉思汗建立蒙古帝国", "description": "铁木真统一蒙古各部，建立大蒙古国，开始对外扩张，最终建立横跨欧亚大陆的庞大帝国。", "category": "war", "category_cn": "战争", "economic_mechanism": "蒙古帝国建立后重新打通了丝绸之路——蒙古治世（Pax Mongolica）下欧亚贸易空前繁荣，但战争初期造成了巨大人力和经济损失。", "thinking_angle": "征服的“双重经济效应”：蒙古征服短期内是毁灭性的（城市被毁、人口屠杀），但长期统一带来了贸易繁荣（“创造性破坏”的极端版本）。", "math_account_angle": "用战争-贸易转换模型：蒙古从掠夺经济向贸易税经济的转型——征服者的理性选择与跨期收益最大化。", "english_keywords": ["Genghis Khan", "Mongol Empire", "Pax Mongolica", "Silk Road"], "keywords": ["成吉思汗", "蒙古帝国", "蒙古治世", "丝绸之路"], "source_page": "年表 53-54", "confidence": "high", "needs_manual_check": false}, {"id": 64, "start_year": 1336, "end_year": 1405, "century": "14-15世纪", "region": "中亚", "country": "帖木儿帝国", "event_name": "帖木儿帝国的崛起", "description": "帖木儿在中亚建立帝国，以撒马尔罕为首都，征服中亚、波斯、印度等广大地区，控制丝绸之路要道。", "category": "war", "category_cn": "战争", "economic_mechanism": "帖木儿通过军事征服将掠夺的财富和工匠集中到撒马尔罕，使其成为中亚最繁华的经济和文化中心。", "thinking_angle": "“强制集聚”的经济模式：帖木儿通过强制迁徙工匠和商人到首都来创造繁荣——人为制造的集聚效应。", "math_account_angle": "用集聚经济学分析：帖木儿通过暴力手段将人力资本强制集中到撒马尔罕，短期内形成了集聚效应但缺乏长期制度保障。", "english_keywords": ["Timur", "Samarkand", "forced urbanization", "Central Asia"], "keywords": ["帖木儿", "撒马尔罕", "强制城市化", "中亚"], "source_page": "年表 59", "confidence": "high", "needs_manual_check": false}, {"id": 65, "start_year": 1380, "end_year": 1620, "century": "14-17世纪", "region": "中东", "country": "伊朗", "event_name": "丝绸之路的波斯段", "description": "波斯（伊朗）地处丝绸之路中段，历代王朝通过控制贸易中转路线收取关税，成为东西贸易的关键枢纽。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "波斯作为贸易中转站赚取通道租金，波斯商人掌控了印度洋-地中海贸易网络的中间环节。", "thinking_angle": "地理位置的“天然租金”：波斯的经济繁荣很大程度上来自“区位垄断”——控制欧亚贸易必经之路的溢价。", "math_account_angle": "用中间商模型建模：波斯商人在东西贸易中赚取差价，利润=西方买价-东方卖价-运输成本，其通道租金取决于替代路线的可得性。", "english_keywords": ["Silk Road", "Persia", "middleman", "trade route"], "keywords": ["丝绸之路", "波斯", "中间商", "贸易路线"], "source_page": "年表 56", "confidence": "high", "needs_manual_check": false}, {"id": 66, "start_year": 1565, "end_year": 1815, "century": "16-19世纪", "region": "跨区域", "country": "西班牙", "event_name": "马尼拉大帆船贸易", "description": "西班牙经营马尼拉-阿卡普尔科大帆船贸易，将中国丝绸、瓷器运往美洲，将美洲白银运往亚洲。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "跨越太平洋的白银-丝绸循环：中国需要白银作为货币，欧洲和美洲需要丝绸和瓷器，形成了早期的全球贸易网络。", "thinking_angle": "早期全球化的雏形：马尼拉大帆船贸易是全球化的第一次完整实践——连接了亚洲、美洲和欧洲的三角贸易。", "math_account_angle": "用国际收支和铸币流动机制分析：白银从美洲经马尼拉流向中国，中国商品流向美洲和欧洲——贸易失衡由贵金属流动平衡。", "english_keywords": ["Manila Galleon", "global trade", "silver-silk trade", "early globalization"], "keywords": ["马尼拉大帆船", "全球贸易", "白银-丝绸贸易", "早期全球化"], "source_page": "年表 66", "confidence": "high", "needs_manual_check": false}, {"id": 67, "start_year": 1602, "end_year": 1799, "century": "17-18世纪", "region": "跨区域", "country": "荷兰", "event_name": "荷兰东印度公司（VOC）与贸易霸权", "description": "荷兰东印度公司（VOC）成立，垄断好望角以东的贸易，成为世界上第一个跨国公司，市值一度超过当今科技巨头。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "VOC结合了海军力量与商业经营，通过垄断香料贸易获得超额利润，阿姆斯特丹成为全球金融中心。", "thinking_angle": "军事-商业复合体的原型：VOC不只是公司，它有军队、法庭和铸币权——商业资本主义与军事力量的融合。", "math_account_angle": "用垄断定价模型分析：VOC通过控制香料供给（如肉豆蔻、丁香）来维持高价，利润来自垄断租金的跨期最大化。", "english_keywords": ["Dutch East India Company", "VOC", "monopoly", "spice trade"], "keywords": ["荷兰东印度公司", "VOC", "垄断", "香料贸易"], "source_page": "年表 67", "confidence": "high", "needs_manual_check": false}, {"id": 68, "start_year": 1720, "end_year": 1720, "century": "18世纪", "region": "跨区域", "country": "英国/法国", "event_name": "南海泡沫与密西西比泡沫", "description": "英国南海公司和法国密西西比公司股价暴涨后暴跌，引发两国金融恐慌，暴露了股份公司和信贷扩张的风险。", "category": "economic_crisis", "category_cn": "经济危机", "economic_mechanism": "政府债务转股计划、虚假预期和内部交易共同推高股价；泡沫破灭后投资者损失惨重，政府信用受损。", "thinking_angle": "金融泡沫的跨大西洋同步性：南海泡沫和密西西比泡沫几乎同时发生，说明金融全球化在18世纪已经存在——泡沫会跨国传染。", "math_account_angle": "用信息不对称模型解释泡沫：投资者对南海公司真实价值的信息不完全，内部人利用信息优势套现——“更大傻瓜”理论的经典案例。", "english_keywords": ["South Sea Bubble", "Mississippi Bubble", "financial crisis", "speculation"], "keywords": ["南海泡沫", "密西西比泡沫", "金融危机", "投机"], "source_page": "年表 72", "confidence": "high", "needs_manual_check": false}, {"id": 69, "start_year": 1770, "end_year": 1770, "century": "18世纪", "region": "跨区域", "country": "英国/印度", "event_name": "孟加拉大饥荒", "description": "在东印度公司统治和税收政策下，孟加拉发生毁灭性饥荒，约1000万人死亡（占人口1/3）。", "category": "natural_disaster", "category_cn": "自然灾害", "economic_mechanism": "殖民政府的重税政策（土地税提高至产量的50%以上）和粮食出口（为利润向欧洲出口）加剧了饥荒——人为因素大于自然因素。", "thinking_angle": "“市场失灵”还是“政策失灵”？孟加拉饥荒中粮食仍在出口——市场在极端不平等下的分配失败，以及殖民政府的“理性冷漠”。", "math_account_angle": "用森（Sen）的权利方法（entitlement approach）分析：饥荒不是因为粮食总量不足，而是部分人群丧失了获取粮食的权利（entitlement）。", "english_keywords": ["Bengal Famine", "colonial policy", "entitlement failure", "Amartya Sen"], "keywords": ["孟加拉饥荒", "殖民政策", "权利失败", "阿马蒂亚·森"], "source_page": "年表 75", "confidence": "high", "needs_manual_check": false}, {"id": 70, "start_year": 607, "end_year": 607, "century": "7世纪", "region": "东亚", "country": "日本", "event_name": "日本遣隋使", "description": "圣德太子派遣小野妹子率遣隋使团赴中国，学习隋朝的政治制度和佛教文化，开启中日官方交流。", "category": "culture", "category_cn": "文化", "economic_mechanism": "遣隋/唐使是古代技术引进和制度学习的系统工程——通过官方渠道大规模引进先进制度、技术和文化。", "thinking_angle": "国家主导的学习型现代化：日本遣唐使是古代版的“技术引进与消化吸收”——国家组织学习，然后本土化改造。", "math_account_angle": "用人力资本投资回报率分析：遣唐使带回的制度和技术在日本产生了极高的社会回报率，是最成功的留学项目。", "english_keywords": ["Japanese missions to China", "technology transfer", "cultural exchange", "Tang Dynasty"], "keywords": ["遣隋使", "技术转移", "文化交流", "唐朝"], "source_page": "年表 45", "confidence": "high", "needs_manual_check": false}, {"id": 71, "start_year": 1415, "end_year": 1415, "century": "15世纪", "region": "欧洲", "country": "葡萄牙", "event_name": "葡萄牙占领休达——大航海时代序幕", "description": "葡萄牙王子航海者亨利率军攻占北非休达，开启欧洲海外扩张和奴隶贸易的序幕。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "葡萄牙率先建立海外贸易据点网络（而非领土征服），通过控制贸易路线和港口获取利润，是贸易帝国的原型。", "thinking_angle": "“据点帝国”的经济逻辑：葡萄牙在海外建立的是贸易据点而非大片殖民地——轻资产模式降低了殖民成本。", "math_account_angle": "用最优贸易网络模型：葡萄牙的据点选择是为了最小化运输成本和最大化贸易控制力——早期轴-辐网络。", "english_keywords": ["Ceuta", "Prince Henry the Navigator", "Portuguese Empire", "overseas expansion"], "keywords": ["休达", "亨利王子", "葡萄牙帝国", "海外扩张"], "source_page": "年表 61", "confidence": "high", "needs_manual_check": false}, {"id": 72, "start_year": 1498, "end_year": 1498, "century": "15世纪", "region": "跨区域", "country": "葡萄牙/印度", "event_name": "达·伽马抵达印度", "description": "达·伽马绕过好望角抵达印度卡利卡特，开辟了欧洲直通印度的海上航线，改变世界贸易格局。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "海上新航路打破了阿拉伯和意大利商人对东方贸易的垄断，欧洲可以直接从印度采购香料，大幅降低贸易成本。", "thinking_angle": "运输成本下降改变全球贸易格局：达·伽马的航线将欧亚贸易成本降低了约80%，全球化的“第一次成本革命”。", "math_account_angle": "用运输成本函数分析：海上航线相对于陆路-地中海混合路线的运输成本下降，可用冰山运输成本模型（萨缪尔森）量化。", "english_keywords": ["Vasco da Gama", "sea route to India", "transport cost", "globalization"], "keywords": ["达·伽马", "印度航线", "运输成本", "全球化"], "source_page": "年表 62", "confidence": "high", "needs_manual_check": false}, {"id": 73, "start_year": 1511, "end_year": 1511, "century": "16世纪", "region": "东南亚", "country": "葡萄牙", "event_name": "葡萄牙占领马六甲", "description": "葡萄牙总督阿尔布克尔克攻占马六甲，控制连接印度洋和南中国海的关键海峡通道。", "category": "war", "category_cn": "战争", "economic_mechanism": "马六甲海峡是当时全球贸易最繁忙的海上通道，葡萄牙通过控制这个咽喉要道收取通行费并垄断香料贸易。", "thinking_angle": "“通道控制”战略的鼻祖：葡萄牙认识到控制关键海峡比控制大片领土更有利可图——“节点控制”战略。", "math_account_angle": "用瓶颈垄断模型分析：马六甲海峡作为天然贸易瓶颈，控制者可以收取垄断租金（通道费），类似于收费站定价。", "english_keywords": ["Malacca", "Strait of Malacca", "Portuguese", "maritime choke point"], "keywords": ["马六甲", "马六甲海峡", "葡萄牙", "海上咽喉"], "source_page": "年表 64", "confidence": "high", "needs_manual_check": false}, {"id": 74, "start_year": 1556, "end_year": 1605, "century": "16-17世纪", "region": "南亚", "country": "印度", "event_name": "阿克巴大帝改革", "description": "莫卧儿皇帝阿克巴推行宗教宽容政策、改革土地税制（统一按产量1/3征税）、废除印度教徒人头税。", "category": "institution", "category_cn": "制度", "economic_mechanism": "宗教宽容降低社会冲突成本，统一税制减少寻租空间，废除不合理税负提高生产激励——制度改进的多维组合。", "thinking_angle": "包容性制度（inclusive institutions）的古代案例：阿克巴的宗教宽容和税制改革创造了相对包容的制度环境，促进了经济繁荣。", "math_account_angle": "用制度包容性指数分析：阿克巴改革降低了非生产性寻租的回报率，将更多资源引向生产性活动。", "english_keywords": ["Akbar the Great", "religious tolerance", "land tax reform", "Mughal Empire"], "keywords": ["阿克巴大帝", "宗教宽容", "土地税改革", "莫卧儿帝国"], "source_page": "年表 65", "confidence": "high", "needs_manual_check": false}, {"id": 75, "start_year": 1618, "end_year": 1648, "century": "17世纪", "region": "欧洲", "country": "德意志", "event_name": "三十年战争", "description": "欧洲历史上最具破坏性的宗教战争之一，德意志各邦人口损失约20-30%，经济倒退数十年。", "category": "war", "category_cn": "战争", "economic_mechanism": "长期战争摧毁了德意志地区的农业和城市经济，人口大量死亡导致劳动力极度短缺，战后恢复缓慢。", "thinking_angle": "战争经济学的“总成本核算”：三十年战争的破坏规模之大，以至于德意志地区花了整整一个世纪才恢复战前经济水平。", "math_account_angle": "用战争破坏的生产函数：战争同时摧毁了 K（资本，城市被毁）和 L（人口死亡），总产出 Y 的下降幅度超过两者之和——制度崩溃的额外效应。", "english_keywords": ["Thirty Years' War", "economic devastation", "population loss", "Holy Roman Empire"], "keywords": ["三十年战争", "经济破坏", "人口损失", "神圣罗马帝国"], "source_page": "年表 68", "confidence": "high", "needs_manual_check": false}, {"id": 76, "start_year": 1661, "end_year": 1661, "century": "17世纪", "region": "中国", "country": "清朝", "event_name": "郑成功收复台湾", "description": "郑成功率军驱逐荷兰殖民者，收复台湾，建立反清基地，推行屯垦制度发展台湾农业。", "category": "war", "category_cn": "战争", "economic_mechanism": "收复台湾后推行军屯和移民开垦，将大陆的农业技术（水利、制糖）引入台湾，台湾从原始农业转向开发农业。", "thinking_angle": "军事屯垦的经济功能：郑成功的屯田制度是以军养军的典范——军事行动的经济自持力是政权持续的关键。", "math_account_angle": "用军事-农业转换模型：军队从纯消耗单位变为生产单位，改变了军粮供给的预算约束，延长了政权的生存期。", "english_keywords": ["Koxinga", "Taiwan", "Dutch colonization", "military farming"], "keywords": ["郑成功", "台湾", "荷兰殖民", "军屯"], "source_page": "年表 72", "confidence": "high", "needs_manual_check": false}, {"id": 77, "start_year": 1755, "end_year": 1763, "century": "18世纪", "region": "跨区域", "country": "英国/法国", "event_name": "七年战争", "description": "英国与法国在全球范围（北美、印度、欧洲）争夺殖民霸权的战争，英国获胜奠定日不落帝国基础。", "category": "war", "category_cn": "战争", "economic_mechanism": "英国获胜后控制了北美和印度殖民地，扩大了贸易网络和原材料供应，但也因战争负债导致对殖民地加税（引发美国革命）。", "thinking_angle": "战争财政的循环逻辑：七年战争→英国负债→向殖民地加税→美国革命→英国失去北美——战争胜利反而埋下了失去殖民地的种子。", "math_account_angle": "用战争债务的跨期约束模型：七年战争使英国国债/GDP达到约150%，偿债压力迫使英国调整殖民地税收政策——财政约束驱动政治决策。", "english_keywords": ["Seven Years' War", "colonial empire", "war debt", "global conflict"], "keywords": ["七年战争", "殖民帝国", "战争债务", "全球冲突"], "source_page": "年表 74", "confidence": "high", "needs_manual_check": false}, {"id": 78, "start_year": 1807, "end_year": 1807, "century": "19世纪", "region": "跨区域", "country": "英国", "event_name": "英国废除奴隶贸易", "description": "英国议会通过《废除奴隶贸易法案》，禁止英国公民参与奴隶贸易，英国海军随后在大西洋上拦截奴隶船。", "category": "law", "category_cn": "法律", "economic_mechanism": "奴隶贸易废除改变了美洲种植园经济的劳动力供给结构，提高了生产成本，促使种植园转向自由劳动和机械化。", "thinking_angle": "道德与经济学的冲突：英国在奴隶贸易仍有利可图时将其废除——这是道德进步还是经济利益计算的结果？历史学家至今争论。", "math_account_angle": "用制度变迁的信念驱动模型：废奴运动的成功说明制度变迁不总是效率驱动的——信念（beliefs）和意识形态可以重塑制度均衡。", "english_keywords": ["abolition of slavery", "slave trade", "moral economy", "British Empire"], "keywords": ["废除奴隶贸易", "奴隶制", "道德经济", "大英帝国"], "source_page": "年表 80", "confidence": "high", "needs_manual_check": false}, {"id": 79, "start_year": 1825, "end_year": 1825, "century": "19世纪", "region": "跨区域", "country": "英国", "event_name": "英国第一次周期性经济危机", "description": "英国爆发第一次现代意义上的周期性经济危机——生产过剩、银行挤兑、企业倒闭潮。", "category": "economic_crisis", "category_cn": "经济危机", "economic_mechanism": "工业革命后经济周期的首次显现：投资过度→产能过剩→利润下降→银行收缩信贷→经济萧条。", "thinking_angle": "经济周期作为资本主义的内生特征：1825年危机第一次向世人展示——市场经济内在地会产生繁荣-萧条的周期波动。", "math_account_angle": "用乘数-加速数模型解释：投资波动通过乘数效应放大为更大的产出波动，是现代经济周期理论的起点。", "english_keywords": ["economic cycle", "overproduction", "financial panic", "business cycle"], "keywords": ["经济周期", "生产过剩", "金融恐慌", "商业周期"], "source_page": "年表 80", "confidence": "high", "needs_manual_check": false}, {"id": 80, "start_year": 1830, "end_year": 1830, "century": "19世纪", "region": "欧洲", "country": "法国", "event_name": "法国七月革命", "description": "法国人民推翻复辟的波旁王朝，建立七月王朝，工业资产阶级的地位上升。", "category": "war", "category_cn": "战争", "economic_mechanism": "这次革命反映了工业资产阶级对政治权力的诉求——经济力量的增长需要相应的政治权力再分配。", "thinking_angle": "“经济基础决定上层建筑”的案例：工业革命造就的资产阶级要求政治参与权，经济权力→政治权力的必然转化。", "math_account_angle": "用利益集团政治经济学：当资产阶级的 economic power 超过地主阶级时，政治制度的均衡点发生位移。", "english_keywords": ["July Revolution", "bourgeoisie", "political power", "class struggle"], "keywords": ["七月革命", "资产阶级", "政治权力", "阶级斗争"], "source_page": "年表 81", "confidence": "high", "needs_manual_check": false}, {"id": 81, "start_year": 1839, "end_year": 1842, "century": "19世纪", "region": "跨区域", "country": "英国/中国", "event_name": "鸦片战争", "description": "英国以虎门销烟为借口发动对华战争，清政府战败，被迫开放通商口岸并割让香港。", "category": "war", "category_cn": "战争", "economic_mechanism": "战争背后是贸易逆差问题——英国需要大量进口中国茶叶，但中国不买英国商品，英国用鸦片平衡贸易逆差，冲突不可避免。", "thinking_angle": "贸易失衡与战争的关联：鸦片战争本质上是“贸易战”的极端形式——当合法贸易无法平衡逆差时，贩毒和战争成为“解决方案”。", "math_account_angle": "用贸易条件分析：英国对华贸易长期逆差，鸦片贸易逆转了支付方向，战争则用政治手段打破了中国的贸易壁垒。", "english_keywords": ["Opium War", "trade deficit", "opium trade", "gunboat diplomacy"], "keywords": ["鸦片战争", "贸易逆差", "鸦片贸易", "炮舰外交"], "source_page": "年表 82", "confidence": "high", "needs_manual_check": false}, {"id": 82, "start_year": 1845, "end_year": 1852, "century": "19世纪", "region": "欧洲", "country": "爱尔兰", "event_name": "爱尔兰马铃薯饥荒", "description": "马铃薯晚疫病导致爱尔兰马铃薯连续减产，在人口高度依赖马铃薯的爱尔兰造成约100万人死亡、100万人移民。", "category": "natural_disaster", "category_cn": "自然灾害", "economic_mechanism": "单一作物依赖（monoculture）的系统性风险——马铃薯是爱尔兰穷人的主食，作物病害导致了整体经济系统的脆弱性暴露。", "thinking_angle": "“单一经济”的脆弱性：爱尔兰对马铃薯的过度依赖类似于今天一些国家对单一资源或产业的依赖——缺乏多样化是最大的风险。", "math_account_angle": "用 portfolio 多样化模型分析：爱尔兰的作物组合过度集中于单一品种，风险集中度极高——最优化应该是多样化以降低方差。", "english_keywords": ["Irish Potato Famine", "monoculture", "crop failure", "emigration"], "keywords": ["爱尔兰饥荒", "单一作物", "农业危机", "移民"], "source_page": "年表 81", "confidence": "high", "needs_manual_check": false}, {"id": 83, "start_year": 1848, "end_year": 1848, "century": "19世纪", "region": "欧洲", "country": "欧洲", "event_name": "1848年欧洲革命浪潮", "description": "欧洲多国爆发革命（法国、德意志、奥地利、意大利等），要求民主宪政和民族独立，虽多数失败但影响深远。", "category": "war", "category_cn": "战争", "economic_mechanism": "革命的经济背景：1845-1847年的农业危机（马铃薯晚疫病和谷物歉收）和经济萧条是革命爆发的直接诱因。", "thinking_angle": "经济衰退→政治不稳定的传导链：1848年革命清晰地展示了从经济冲击→民生困难→政治动荡的传导机制。", "math_account_angle": "用经济冲击-政治不稳定性模型：农业产出下降作为外生冲击，降低了民众的机会成本（造反的阈值下降），提高了革命概率。", "english_keywords": ["Revolutions of 1848", "economic crisis", "political instability", "democratic movement"], "keywords": ["1848年革命", "经济危机", "政治动荡", "民主运动"], "source_page": "年表 81", "confidence": "high", "needs_manual_check": false}, {"id": 84, "start_year": 1854, "end_year": 1856, "century": "19世纪", "region": "跨区域", "country": "英国/法国/俄罗斯", "event_name": "克里米亚战争", "description": "英法奥斯曼帝国 vs 俄罗斯的战争，主要在克里米亚半岛进行，以俄军失败告终。", "category": "war", "category_cn": "战争", "economic_mechanism": "战争暴露了俄国的经济落后（农奴制下的工业产能不足、后勤落后），成为俄国1861年废除农奴制的直接推动力。", "thinking_angle": "战争作为制度变革的催化剂：克里米亚战争暴露了农奴制俄国的军事和经济脆弱性，战败成为废除农奴制的触发条件。", "math_account_angle": "用军事-经济实力函数分析：战争结果取决于两国经济实力（GDP）和制度效率的乘积——俄国制度效率远低于英法。", "english_keywords": ["Crimean War", "Russian backwardness", "serfdom abolition", "military defeat"], "keywords": ["克里米亚战争", "俄国落后", "废除农奴制", "军事失败"], "source_page": "年表 82", "confidence": "high", "needs_manual_check": false}, {"id": 85, "start_year": 1859, "end_year": 1869, "century": "19世纪", "region": "跨区域", "country": "埃及", "event_name": "苏伊士运河开凿", "description": "法国投资开凿苏伊士运河，连接地中海与红海，将欧亚航程缩短约7000公里。", "category": "technology", "category_cn": "技术", "economic_mechanism": "运河大幅缩短欧亚贸易距离和时间，降低运输成本；但埃及为开凿运河背负巨额债务，最终导致主权丧失。", "thinking_angle": "基础设施的“债务陷阱”：埃及为运河建设借入巨额外债，当无力偿还时被迫出售运河股份，最终被英国占领——“债务殖民”的典型案例。", "math_account_angle": "用基础设施融资的主权风险模型：大型基础设施的正外部性（社会收益）和可占有收益（私人收益）之间的差距导致融资困难。", "english_keywords": ["Suez Canal", "transport cost reduction", "infrastructure debt", "Egypt"], "keywords": ["苏伊士运河", "运输成本", "基础设施债务", "埃及"], "source_page": "年表 83", "confidence": "high", "needs_manual_check": false}, {"id": 86, "start_year": 1861, "end_year": 1861, "century": "19世纪", "region": "欧洲", "country": "俄罗斯", "event_name": "俄国废除农奴制", "description": "沙皇亚历山大二世签署废除农奴制法令，约2300万农奴获得人身自由，但需支付赎金购买土地。", "category": "institution", "category_cn": "制度", "economic_mechanism": "废除农奴制释放了劳动力流动性，促进了工业化的劳动力供给；但赎金制度使农民负担沉重，农业现代化进展缓慢。", "thinking_angle": "“不彻底的改革”的经济后果：俄国废奴虽然解放了农奴，但赎金和村社制度保留了大量封建残余，改革“半途而废”的经济代价。", "math_account_angle": "用 labor market 效率分析：废除农奴制后劳动力可以自由流动，劳动力资源配置效率提高，但赎金相当于对劳动力流动征税。", "english_keywords": ["Emancipation of Serfs", "labor mobility", "land reform", "Alexander II"], "keywords": ["废除农奴制", "劳动力流动", "土地改革", "亚历山大二世"], "source_page": "年表 84", "confidence": "high", "needs_manual_check": false}, {"id": 87, "start_year": 1861, "end_year": 1865, "century": "19世纪", "region": "美洲", "country": "美国", "event_name": "美国南北战争", "description": "美国北方自由州与南方蓄奴州之间爆发内战，核心矛盾是奴隶制存废和关税等经济利益冲突。", "category": "war", "category_cn": "战争", "economic_mechanism": "南北战争实质上是一场两种经济制度的战争——北方的工业资本主义 vs 南方的奴隶制种植园经济。", "thinking_angle": "经济制度差异导致政治分裂：北方需要高关税保护工业、南方需要低关税出口棉花——利益分歧超过了政治制度的调解能力。", "math_account_angle": "用两部门经济模型：北方（工业）和南方（农业）的要素禀赋和生产函数不同，导致对贸易政策的最优关税偏好冲突。", "english_keywords": ["American Civil War", "slavery", "tariff policy", "economic system"], "keywords": ["南北战争", "奴隶制", "关税政策", "经济制度"], "source_page": "年表 84", "confidence": "high", "needs_manual_check": false}, {"id": 88, "start_year": 1869, "end_year": 1869, "century": "19世纪", "region": "美洲", "country": "美国", "event_name": "美国横贯大陆铁路建成", "description": "太平洋铁路在犹他州接轨，连接美国东西海岸，全长约3000公里，是当时世界最长的铁路线。", "category": "technology", "category_cn": "技术", "economic_mechanism": "铁路大幅降低了美国东西部之间的运输成本，促进了全国统一市场的形成，加速了西部开发和资源流动。", "thinking_angle": "交通基础设施的市场整合效应：铁路将美国从一个东海岸国家变成一个真正的大陆国家——规模经济的边界被极大拓展。", "math_account_angle": "用市场一体化指标：铁路建成后东西部小麦价差从数月前的价格波动转变为基本同步——价格收敛是市场一体化的量化证据。", "english_keywords": ["Transcontinental Railroad", "market integration", "westward expansion", "infrastructure"], "keywords": ["太平洋铁路", "市场一体化", "西进运动", "基础设施"], "source_page": "年表 85", "confidence": "high", "needs_manual_check": false}, {"id": 89, "start_year": 1883, "end_year": 1883, "century": "19世纪", "region": "跨区域", "country": "国际", "event_name": "世界标准时间确立", "description": "国际本初子午线会议确定格林尼治为本初子午线，划分24个时区，统一全球时间标准。", "category": "technology", "category_cn": "技术", "economic_mechanism": "标准化时间降低了跨国协调成本，对铁路运输、电报通信和国际金融交易至关重要——是一项协调基础设施。", "thinking_angle": "“制度技术”的经济价值：时间标准化看似只是技术问题，但实质上是一项降低全球交易成本的关键制度创新。", "math_account_angle": "用网络效应分析：时间标准化的价值随使用人数增加而指数增长——梅特卡夫定律（Metcalfe's law）在制度领域的体现。", "english_keywords": ["Greenwich Mean Time", "standardization", "coordination", "globalization"], "keywords": ["格林尼治时间", "标准化", "协调", "全球化"], "source_page": "年表 86", "confidence": "high", "needs_manual_check": false}, {"id": 90, "start_year": 1271, "end_year": 1295, "century": "13世纪", "region": "跨区域", "country": "意大利/中国", "event_name": "马可·波罗东游", "description": "威尼斯商人马可·波罗经丝绸之路抵达元朝中国，在元朝任职17年后返回威尼斯，其游记激发了欧洲对东方的向往。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "马可·波罗的游记向欧洲展示了东方富庶（遍地黄金），激发了欧洲探索东方的热情，间接推动了大航海时代。", "thinking_angle": "“信息”作为一种经济变量：马可·波罗游记降低了欧洲人对东方的“认知成本”——信息不对称的减少改变了欧洲人的决策。", "math_account_angle": "用信息传播模型：游记作为一种信息冲击，更新了欧洲人关于东方的信念（belief），进而改变了投资（航海探险）的预期回报率。", "english_keywords": ["Marco Polo", "Silk Road", "information transmission", "Age of Discovery"], "keywords": ["马可·波罗", "丝绸之路", "信息传播", "大航海时代"], "source_page": "年表 55", "confidence": "high", "needs_manual_check": false}, {"id": 91, "start_year": 1534, "end_year": 1534, "century": "16世纪", "region": "欧洲", "country": "英国", "event_name": "英国《至尊法案》与教会地产没收", "description": "亨利八世通过《至尊法案》自立为英国教会最高首领，随后解散修道院，没收教会土地并出售。", "category": "institution", "category_cn": "制度", "economic_mechanism": "大规模的土地产权重新分配——教会土地转入世俗地主和新兴资产阶级手中，促进了农业商业化和资本主义发展。", "thinking_angle": "产权重新分配的激励效应：亨利八世没收教会土地并出售给新兴阶层，这批新贵族更有商业头脑，推动了农业资本主义转型。", "math_account_angle": "用产权与投资激励模型：土地从教会（非营利动机）转移到世俗地主（利润动机）改变了土地利用效率，产出得到提升。", "english_keywords": ["Act of Supremacy", "dissolution of monasteries", "land transfer", "enclosure"], "keywords": ["至尊法案", "解散修道院", "土地转移", "圈地运动"], "source_page": "年表 64", "confidence": "high", "needs_manual_check": false}, {"id": 92, "start_year": 1494, "end_year": 1494, "century": "15世纪", "region": "欧洲", "country": "意大利", "event_name": "帕乔利发表《算术、几何、比与比例概要》", "description": "意大利数学家帕乔利发表总结性数学著作，其中详细描述了复式记账法，成为现代会计学的基础。", "category": "finance", "category_cn": "金融", "economic_mechanism": "复式记账法使企业能准确核算资产、负债和利润，大幅降低了商业信息的不对称性，是现代资本主义会计的基础。", "thinking_angle": "“簿记”作为经济基础设施：复式记账法表面上是技术细节，但它解决了“委托-代理问题”——让商人能远程监督业务。", "math_account_angle": "用会计核算的信息价值分析：复式记账法通过借贷必相等的约束提供了内置的核查机制，降低了记账中的错误和欺诈概率。", "english_keywords": ["double-entry bookkeeping", "Pacioli", "accounting", "business information"], "keywords": ["复式记账", "帕乔利", "会计", "商业信息"], "source_page": "年表 62", "confidence": "high", "needs_manual_check": false}, {"id": 93, "start_year": 1440, "end_year": 1440, "century": "15世纪", "region": "欧洲", "country": "德意志", "event_name": "古腾堡发明印刷术", "description": "古腾堡发明金属活字印刷术，大幅降低书籍复制成本，推动了知识的大规模传播。", "category": "technology", "category_cn": "技术", "economic_mechanism": "印刷术降低了知识的复制和传播成本，打破了教会对知识的垄断，促进了科学、技术和经济思想的快速扩散。", "thinking_angle": "“信息成本革命”：印刷术是第一次信息成本革命——它将知识的边际复制成本降低了几个数量级，加速了全社会的技术进步。", "math_account_angle": "用知识生产函数建模：印刷术降低了新知识的传播成本（相当于提高了知识积累速度），长期来看提高了全要素生产率 TFP。", "english_keywords": ["Gutenberg", "printing press", "knowledge diffusion", "information cost"], "keywords": ["古腾堡", "印刷术", "知识传播", "信息成本"], "source_page": "年表 61", "confidence": "high", "needs_manual_check": false}, {"id": 94, "start_year": 1607, "end_year": 1607, "century": "17世纪", "region": "美洲", "country": "美国", "event_name": "詹姆斯敦建立——北美第一个英国殖民地", "description": "英国在弗吉尼亚建立詹姆斯敦（Jamestown），这是英国在北美第一个永久性殖民地，烟草种植成为经济支柱。", "category": "agriculture", "category_cn": "农业", "economic_mechanism": "烟草作为现金作物（cash crop）出口欧洲，为殖民地提供了经济生存手段；烟草种植园经济奠定了北美南部经济模式。", "thinking_angle": "“现金作物”的路径依赖：烟草让弗吉尼亚殖民地盈利，但也锁定了单一作物经济——制度性路径依赖的典型案例。", "math_account_angle": "用比较优势分析：弗吉尼亚的气候和土地适合种烟草（相对欧洲的优势），专业化于烟草出口符合比较优势原理。", "english_keywords": ["Jamestown", "tobacco economy", "colonial agriculture", "cash crop"], "keywords": ["詹姆斯敦", "烟草经济", "殖民地农业", "现金作物"], "source_page": "年表 67", "confidence": "high", "needs_manual_check": false}, {"id": 95, "start_year": 1619, "end_year": 1619, "century": "17世纪", "region": "美洲", "country": "美国", "event_name": "第一批非洲奴隶抵达北美", "description": "一艘荷兰船将首批约20名非洲黑人运至弗吉尼亚殖民地，北美奴隶制由此开启。", "category": "population", "category_cn": "人口", "economic_mechanism": "奴隶制为美洲种植园经济提供了极端廉价的劳动力，但也造成了严重的制度扭曲和长期的社会分裂成本。", "thinking_angle": "“廉价劳动力”的真实成本：奴隶制在短期内降低了种植园的生产成本，但其长期社会成本（内战、种族对立、发展滞后）巨大。", "math_account_angle": "用“奴隶制的经济核算”：奴隶制对奴隶主来说有利可图（Conrad & Meyer 1958），但从社会总福利角度是净损失的。", "english_keywords": ["African slaves", "plantation economy", "slavery", "Virginia"], "keywords": ["非洲奴隶", "种植园经济", "奴隶制", "弗吉尼亚"], "source_page": "年表 68", "confidence": "high", "needs_manual_check": false}, {"id": 96, "start_year": 1624, "end_year": 1624, "century": "17世纪", "region": "欧洲", "country": "法国", "event_name": "黎塞留推行重商主义政策", "description": "法国首相黎塞留推行重商主义政策，建立国家垄断公司、发展制造业和海军，强化国家经济实力。", "category": "trade", "category_cn": "贸易", "economic_mechanism": "重商主义的核心是贸易顺差=国家财富——通过保护关税、出口补贴和国家垄断来积累金银。", "thinking_angle": "重商主义的逻辑陷阱：贸易顺差带来的金银流入在短期内推高经济，但长期会导致通胀和竞争力下降——重商主义的内在矛盾。", "math_account_angle": "用重商主义的贸易模型：出口最大化+进口最小化→贸易顺差→金银流入→货币供给增加→价格上涨→竞争力下降→顺差逆转。", "english_keywords": ["Richelieu", "mercantilism", "protectionism", "national wealth"], "keywords": ["黎塞留", "重商主义", "贸易保护", "国家财富"], "source_page": "年表 69", "confidence": "high", "needs_manual_check": false}, {"id": 97, "start_year": 1660, "end_year": 1660, "century": "17世纪", "region": "欧洲", "country": "英国", "event_name": "英国《航海条例》", "description": "英国议会通过《航海条例》（Navigation Acts），规定殖民地的进出口货物必须由英国船只运输，保护英国航运业。", "category": "law", "category_cn": "法律", "economic_mechanism": "《航海条例》确保英国垄断殖民地贸易（航运和转口），为英国商人创造了垄断利润，但也激化了殖民地矛盾。", "thinking_angle": "“受益者”与“买单者”的分离：《航海条例》让英国本土受益但让北美殖民地买单——这是“榨取性制度”的典型案例。", "math_account_angle": "用贸易限制模型：航海条例相当于对殖民地贸易加征了一个隐性关税（必须用英国船只），这个隐性关税由殖民地承担。", "english_keywords": ["Navigation Acts", "mercantilism", "colonial trade", "shipping monopoly"], "keywords": ["航海条例", "重商主义", "殖民地贸易", "航运垄断"], "source_page": "年表 70", "confidence": "high", "needs_manual_check": false}, {"id": 98, "start_year": 1685, "end_year": 1685, "century": "17世纪", "region": "欧洲", "country": "法国", "event_name": "南特敕令废除与胡格诺派出逃", "description": "路易十四废除《南特敕令》，迫使大量胡格诺派（新教徒）工匠和商人逃离法国，流亡英国、荷兰等地。", "category": "population", "category_cn": "人口", "economic_mechanism": "宗教迫害导致大量熟练工匠和富裕商人的资本外流——法国损失了最有生产力的群体，而接收国获得了人才红利。", "thinking_angle": "“人才外流”的反向案例：胡格诺派出逃是宗教政策导致的人才流失——法国的损失就是英国和荷兰的收益，零和博弈。", "math_account_angle": "用人力资本外流模型：胡格诺派包含了大量高技能工匠（纺织、钟表、玻璃），他们的流出降低了法国的人力资本存量。", "english_keywords": ["Edict of Fontainebleau", "Huguenots", "brain drain", "religious persecution"], "keywords": ["南特敕令废除", "胡格诺派", "人才流失", "宗教迫害"], "source_page": "年表 71", "confidence": "high", "needs_manual_check": false}, {"id": 99, "start_year": 1707, "end_year": 1707, "century": "18世纪", "region": "欧洲", "country": "英国/苏格兰", "event_name": "英格兰与苏格兰合并（1707年联合法案）", "description": "《1707年联合法案》通过，英格兰和苏格兰合并为大不列颠王国，统一议会、货币和税收体系。", "category": "institution", "category_cn": "制度", "economic_mechanism": "政治统一创建了更大的自由市场——消除两国间的贸易壁垒，统一货币降低交易成本，苏格兰获得了进入英格兰殖民地的贸易权。", "thinking_angle": "“政治统一的经济收益”：联合法案对苏格兰来说牺牲了政治独立性，但换来了巨大的贸易和经济发展机会——“经济收益 vs 政治成本”。", "math_account_angle": "用内生贸易区理论（Alesina & Spolaore）分析：两国的合并是在规模经济和偏好异质性之间的权衡。", "english_keywords": ["Acts of Union 1707", "political unification", "free trade area", "Great Britain"], "keywords": ["联合法案", "政治统一", "自由贸易区", "大不列颠"], "source_page": "年表 71", "confidence": "high", "needs_manual_check": false}, {"id": 100, "start_year": 1838, "end_year": 1838, "century": "19世纪", "region": "欧洲", "country": "英国", "event_name": "人民宪章运动", "description": "英国工人阶级发起宪章运动，要求普选权等六项政治改革，是早期工人运动与阶级政治经济诉求的表达。", "category": "thought", "category_cn": "思想", "economic_mechanism": "工人阶级在工业化中承受了恶劣的劳动条件和贫困，宪章运动试图通过政治权利争取经济利益的再分配。", "thinking_angle": "“经济不平等→政治动员”的经典链条：工业革命创造了财富但也制造了贫困——宪章运动是经济不平等向政治行动转化的范例。", "math_account_angle": "用“中位数选民定理”分析：在19世纪英国，没有投票权的工人阶级（中位数选民被排除在外）无法通过政治渠道改善经济状况——制度排斥导致街头政治。", "english_keywords": ["Chartism", "working class", "political rights", "industrial revolution"], "keywords": ["宪章运动", "工人阶级", "政治权利", "工业革命"], "source_page": "年表 81", "confidence": "high", "needs_manual_check": false}];
+
+// ═══════ 主逻辑 ═══════
+/* ════════════════════════════════════════════════════
+   history-econ-explorer v2 — 主逻辑
+   搜索、多维筛选、关键词高亮、详情弹窗
+   ════════════════════════════════════════════════════ */
+
+(function () {
+  "use strict";
+
+  // ── 状态 ──
+  let events = [];
+  let filteredEvents = [];
+
+  // ── DOM 引用 ──
+  const grid = document.getElementById("cardGrid");
+  const searchInput = document.getElementById("searchInput");
+  const categorySelect = document.getElementById("categorySelect");
+  const regionSelect = document.getElementById("regionSelect");
+  const centurySelect = document.getElementById("centurySelect");
+  const yearFrom = document.getElementById("yearFrom");
+  const yearTo = document.getElementById("yearTo");
+  const resultCount = document.getElementById("resultCount");
+  const modal = document.getElementById("eventModal");
+  const modalBody = document.getElementById("modalBody");
+  const modalClose = document.getElementById("modalClose");
+
+  // ── 工具函数 ──
+
+  /** 年份格式化：支持跨年、单年、仅有世纪 */
+  function formatYear(e) {
+    if (e.start_year && e.end_year && e.start_year === e.end_year) {
+      return String(e.start_year);
+    }
+    if (e.start_year && e.end_year) {
+      return `${e.start_year} - ${e.end_year}`;
+    }
+    if (e.start_year) {
+      return `约 ${e.start_year}`;
+    }
+    return e.century || "—";
+  }
+
+  /** 安全转义 HTML */
+  function escapeHtml(text) {
+    if (typeof text !== "string") return "";
+    const div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  /** 关键词高亮：将 query 中的词用 <mark> 包裹 */
+  function highlightText(text, query) {
+    if (!query || !text) return escapeHtml(text);
+    const escaped = escapeHtml(text);
+    const words = query
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    if (words.length === 0) return escaped;
+    const pattern = new RegExp("(" + words.join("|") + ")", "gi");
+    return escaped.replace(pattern, "<mark>$1</mark>");
+  }
+
+  /** 提取该事件所有可搜索的文本 */
+  function getSearchText(e) {
+    return [
+      e.event_name,
+      e.description,
+      e.region,
+      e.country,
+      e.category_cn,
+      e.economic_mechanism,
+      e.thinking_angle,
+      e.math_account_angle,
+      e.source_page,
+      ...(e.english_keywords || []),
+      ...(e.keywords || []),
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+  }
+
+  // ── 弹窗 ──
+
+  function openModal(event) {
+    const yearStr = formatYear(event);
+    const kwTags = (event.english_keywords || [])
+      .map((kw) => `<span class="keyword-tag">${escapeHtml(kw)}</span>`)
+      .join("");
+
+    modalBody.innerHTML = `
+      <div class="modal-header-detail">
+        <h2>${escapeHtml(event.event_name)}</h2>
+        <span class="modal-year">${escapeHtml(yearStr)}</span>
+      </div>
+      <div class="modal-meta">
+        <span class="tag tag-region">${escapeHtml(event.region)}</span>
+        ${event.country ? `<span class="tag tag-country">${escapeHtml(event.country)}</span>` : ""}
+        <span class="tag tag-category">${escapeHtml(event.category_cn || event.category)}</span>
+        <span class="tag tag-century">${escapeHtml(event.century)}</span>
+      </div>
+      <div class="modal-section">
+        <h3><i class="fa-solid fa-align-left"></i> 事件简介</h3>
+        <p>${escapeHtml(event.description)}</p>
+      </div>
+      <div class="modal-section modal-econ">
+        <h3><i class="fa-solid fa-scale-balanced"></i> 经济学机制</h3>
+        <p>${escapeHtml(event.economic_mechanism)}</p>
+      </div>
+      <div class="modal-section modal-think">
+        <h3><i class="fa-solid fa-brain"></i> 思维账号角度</h3>
+        <p>${escapeHtml(event.thinking_angle)}</p>
+      </div>
+      <div class="modal-section modal-math">
+        <h3><i class="fa-solid fa-calculator"></i> 数学账号角度</h3>
+        <p>${escapeHtml(event.math_account_angle || "暂无")}</p>
+      </div>
+      ${
+        kwTags
+          ? `<div class="modal-section"><h3><i class="fa-solid fa-language"></i> 英文关键词</h3><div class="card-keywords">${kwTags}</div></div>`
+          : ""
+      }
+      <div class="modal-section modal-source">
+        <span class="source-label">数据来源：${escapeHtml(event.source_page || "—")}</span>
+        <span class="confidence-badge confidence-${event.confidence || "medium"}">${escapeHtml(event.confidence || "medium")}</span>
+        ${
+          event.needs_manual_check
+            ? '<span class="manual-check-badge"><i class="fa-solid fa-triangle-exclamation"></i> 需人工校验</span>'
+            : ""
+        }
+      </div>
+    `;
+
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  // 点击遮罩关闭弹窗
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) closeModal();
+  });
+  modalClose.addEventListener("click", closeModal);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+  });
+
+  // ── 渲染单个卡片 ──
+
+  function createCard(event, query) {
+    const yearStr = formatYear(event);
+    const kwTags = (event.english_keywords || [])
+      .map((kw) => `<span class="keyword-tag">${escapeHtml(kw)}</span>`)
+      .join("");
+
+    // 高亮版本
+    const hlName = highlightText(event.event_name, query);
+    const hlDesc = highlightText(event.description, query);
+    const hlEcon = highlightText(event.economic_mechanism, query);
+    const hlThink = highlightText(event.thinking_angle, query);
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-header">
+        <div class="card-title">${hlName}</div>
+        <div class="card-year">${escapeHtml(yearStr)}</div>
+      </div>
+      <div class="card-meta">
+        <span class="tag tag-region">${escapeHtml(event.region)}</span>
+        <span class="tag tag-category">${escapeHtml(event.category_cn || event.category)}</span>
+        <span class="tag tag-century">${escapeHtml(event.century)}</span>
+      </div>
+      <div class="card-desc">${hlDesc}</div>
+      <div class="card-econ">
+        <div class="card-econ-label">经济学机制</div>
+        <div class="card-econ-text">${hlEcon}</div>
+      </div>
+      <div class="card-think">${hlThink}</div>
+      ${kwTags ? `<div class="card-keywords">${kwTags}</div>` : ""}
+      <div class="card-footer">
+        <button class="detail-btn" data-event-id="${event.id}">
+          <i class="fa-solid fa-expand"></i> 查看详情
+        </button>
+      </div>
+    `;
+
+    // 点击卡片主体也打开详情
+    card.addEventListener("click", function (e) {
+      // 如果点击的是按钮本身，不用重复绑定（按钮单独处理）
+      if (e.target.closest(".detail-btn")) return;
+      openModal(event);
+    });
+
+    // 详情按钮
+    const detailBtn = card.querySelector(".detail-btn");
+    detailBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      openModal(event);
+    });
+
+    return card;
+  }
+
+  // ── 渲染 ──
+
+  function render() {
+    grid.innerHTML = "";
+
+    const query = searchInput.value.trim();
+
+    if (filteredEvents.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <p><i class="fa-solid fa-magnifying-glass"></i> 没有匹配的历史事件</p>
+          <p class="hint">试试其他关键词或调整筛选条件</p>
+        </div>
+      `;
+      resultCount.textContent = "0 条结果";
+      return;
+    }
+
+    filteredEvents.forEach((event) => {
+      grid.appendChild(createCard(event, query));
+    });
+
+    resultCount.textContent = `${filteredEvents.length} / ${events.length} 条事件`;
+  }
+
+  // ── 多维筛选 ──
+
+  function filter() {
+    const query = searchInput.value.trim().toLowerCase();
+    const cat = categorySelect.value;
+    const region = regionSelect.value;
+    const century = centurySelect.value;
+    const fromVal = yearFrom.value.trim();
+    const toVal = yearTo.value.trim();
+    const fromYear = fromVal ? Number(fromVal) : null;
+    const toYear = toVal ? Number(toVal) : null;
+
+    filteredEvents = events.filter((event) => {
+      // 分类
+      if (cat && event.category !== cat) return false;
+      // 地区
+      if (region && event.region !== region) return false;
+      // 世纪
+      if (century && event.century !== century) return false;
+      // 年份范围（匹配 start_year 或 end_year）
+      if (fromYear !== null || toYear !== null) {
+        const sy = event.start_year;
+        const ey = event.end_year;
+        const years = [];
+        if (sy) years.push(sy);
+        if (ey && ey !== sy) years.push(ey);
+        if (years.length === 0) return false;
+        // 事件年份范围与查询范围有交集
+        const evMin = Math.min(...years);
+        const evMax = Math.max(...years);
+        if (fromYear !== null && evMax < fromYear) return false;
+        if (toYear !== null && evMin > toYear) return false;
+      }
+      // 关键词搜索
+      if (query) {
+        const searchTarget = getSearchText(event);
+        if (!searchTarget.includes(query)) return false;
+      }
+      return true;
+    });
+
+    render();
+  }
+
+  // ── 填充分类 / 地区 / 世纪下拉 ──
+
+  function populateFilters() {
+    const cats = new Set();
+    const regions = new Set();
+    const centuries = new Set();
+
+    events.forEach((e) => {
+      if (e.category) cats.add(e.category);
+      if (e.region) regions.add(e.region);
+      if (e.century) centuries.add(e.century);
+    });
+
+    // 分类
+    const sortedCats = Array.from(cats).sort();
+    sortedCats.forEach((cat) => {
+      const opt = document.createElement("option");
+      opt.value = cat;
+      const cn = events.find((e) => e.category === cat)?.category_cn || cat;
+      opt.textContent = cn;
+      categorySelect.appendChild(opt);
+    });
+
+    // 地区
+    const sortedRegions = Array.from(regions).sort();
+    sortedRegions.forEach((reg) => {
+      const opt = document.createElement("option");
+      opt.value = reg;
+      opt.textContent = reg;
+      regionSelect.appendChild(opt);
+    });
+
+    // 世纪
+    const sortedCenturies = Array.from(centuries).sort((a, b) => {
+      // 自然排序：前3 < 前2 < ... < 19 < 20
+      const aVal = a.startsWith("前") ? -parseInt(a) : parseInt(a);
+      const bVal = b.startsWith("前") ? -parseInt(b) : parseInt(b);
+      return aVal - bVal;
+    });
+    sortedCenturies.forEach((cen) => {
+      const opt = document.createElement("option");
+      opt.value = cen;
+      opt.textContent = cen;
+      centurySelect.appendChild(opt);
+    });
+  }
+
+  // ── 加载数据（内嵌模式）──
+
+  function loadData() {
+    try {
+      events = EVENTS_DATA;
+
+      populateFilters();
+
+      filteredEvents = [...events];
+      render();
+    } catch (err) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <p>⚠️ 数据加载失败</p>
+          <p class="hint">${escapeHtml(err.message)}</p>
+        </div>
+      `;
+      console.error("Failed to load events:", err);
+    }
+  }
+
+  // ── 绑定事件 ──
+
+  searchInput.addEventListener("input", filter);
+  categorySelect.addEventListener("change", filter);
+  regionSelect.addEventListener("change", filter);
+  centurySelect.addEventListener("change", filter);
+  yearFrom.addEventListener("input", filter);
+  yearTo.addEventListener("input", filter);
+
+  // ── 启动 ──
+
+  loadData();
+})();
+
+</script>
+</body>
+</html>
